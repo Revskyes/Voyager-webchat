@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Página fora de órbita · Instituto Horizonte</title>
+<!-- O GitHub Pages mostra esta página para qualquer endereço que
+     não existe, em qualquer pasta. Por isso ela não depende dos
+     arquivos CSS/JS do site: tudo o que precisa está aqui. -->
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { min-height: 100vh; display: grid; place-items: center; padding: 24px; text-align: center;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; color: #B3BDC8; line-height: 1.6;
+    background:
+      radial-gradient(1.5px 1.5px at 20px 30px, #ffffff 50%, transparent 51%),
+      radial-gradient(1px 1px at 120px 80px, #d6e4ff 50%, transparent 51%),
+      radial-gradient(1px 1px at 200px 160px, #ffffff 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 60px 200px, #ffd9a0 50%, transparent 51%),
+      #05070B;
+    background-size: 260px 260px, 260px 260px, 260px 260px, 260px 260px, auto; }
+  svg { width: 120px; height: 120px; color: #3DFF8F; margin-bottom: 18px; filter: drop-shadow(0 0 10px rgba(61, 255, 143, 0.5)); }
+  .codigo { color: #7C8CFF; font-weight: 700; letter-spacing: 3px; font-size: 0.85rem; }
+  h1 { color: #F1F4F7; font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 8px 0 12px; }
+  p { max-width: 480px; margin: 0 auto; }
+  .botoes { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 26px; }
+  a { display: inline-block; padding: 12px 20px; border-radius: 12px; font-weight: 600; text-decoration: none; }
+  .primario { background: #3DFF8F; color: #05070B; }
+  .secundario { border: 1px solid #1C2430; color: #F1F4F7; }
+  .secundario:hover { border-color: #3DFF8F; color: #3DFF8F; }
+</style>
+</head>
+<body>
+<main>
+  <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+    <ellipse cx="16" cy="13" rx="12.5" ry="5" transform="rotate(-12 16 13)" fill="currentColor"/>
+    <path d="M6 13.5L15 4M26.5 9.5L15 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+    <circle cx="15" cy="4" r="1.6" fill="currentColor"/>
+    <path d="M17 16.5v2" stroke="currentColor" stroke-width="2"/>
+    <rect x="13" y="18" width="8" height="6" rx="1" fill="currentColor"/>
+    <path d="M21 21l16 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M13 22l-7 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M17 24l-2 13" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+  </svg>
+  <p class="codigo">ERRO 404</p>
+  <h1>Página fora de órbita</h1>
+  <p>Este endereço não existe ou mudou de lugar. A sonda já está recalculando a rota.</p>
+  <div class="botoes">
+    <a class="primario" id="irInicio" href="index.html">Voltar ao início</a>
+    <a class="secundario" id="irAtendimento" href="atendimento.html">Central de Atendimento</a>
+  </div>
+</main>
+<script>
+  // No GitHub Pages o site fica em /nome-do-repositorio/; descobre
+  // essa pasta para os botões funcionarem de qualquer endereço.
+  (function () {
+    var partes = location.pathname.split("/").filter(Boolean);
+    var raiz = location.hostname.endsWith("github.io") && partes.length ? "/" + partes[0] + "/" : "/";
+    if (location.protocol === "file:") return;
+    document.getElementById("irInicio").href = raiz + "index.html";
+    document.getElementById("irAtendimento").href = raiz + "atendimento.html";
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calendário acadêmico · Instituto Horizonte</title>
+<meta name="description" content="Datas do semestre 2026.2 e do início de 2027.1, simulador de média e dúvidas sobre provas, notas e faltas.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/voyager.css">
+</head>
+<body data-pagina="calendario" data-raiz="">
+
+<div id="hz-topo"></div>
+<script src="js/layout.js"></script>
+
+<main id="conteudo">
+  <!-- =========================================================
+       TOPO DA PÁGINA
+       ========================================================= -->
+  <section class="pagina-topo ceu">
+    <div class="container">
+      <ol class="migalhas">
+        <li><a href="index.html">Início</a></li>
+        <li><span aria-current="page">Calendário acadêmico</span></li>
+      </ol>
+      <p class="sobretitulo">Calendário acadêmico</p>
+      <h1>Datas do semestre 2026.2</h1>
+      <p class="lead">Provas, prazos e o começo de 2027.1. A situação de cada data (encerrada, acontecendo ou próxima) acompanha o dia de hoje.</p>
+      <div class="botoes">
+        <a href="#simulador" class="btn btn-primario">Simular minha média</a>
+        <a href="#duvidas" class="btn btn-secundario">Dúvidas sobre provas e faltas</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloco">
+    <div class="container calendario-grade">
+
+      <!-- =====================================================
+           LINHA DE DATAS
+           Cada evento tem data-inicio e data-fim (AAAA-MM-DD).
+           O js/calendario.js usa essas datas para marcar o status.
+           Os textos repetem a base de conhecimento: se uma data
+           mudar na tabela, mude aqui também.
+           ===================================================== -->
+      <div>
+        <div class="mes">
+          <h3>Novembro de 2026</h3>
+          <ol class="eventos">
+            <li class="evento" data-inicio="2026-11-27" data-fim="2026-11-27">
+              <div class="linha-1"><span class="quando">27/11</span><span class="selo"></span></div>
+              <h4>Prazo da versão final do TCC II</h4>
+              <p>Último dia para entregar a versão final do TCC II.</p>
+            </li>
+            <li class="evento" data-inicio="2026-11-30" data-fim="2026-12-05">
+              <div class="linha-1"><span class="quando">30/11 a 05/12</span><span class="selo"></span></div>
+              <h4>Semana de A2</h4>
+              <p>A data exata de cada disciplina está no Portal do Aluno, em <a href="portal/index.html">Minhas Disciplinas</a>.</p>
+            </li>
+          </ol>
+        </div>
+
+        <div class="mes">
+          <h3>Dezembro de 2026</h3>
+          <ol class="eventos">
+            <li class="evento" data-inicio="2026-12-01" data-fim="2027-01-31">
+              <div class="linha-1"><span class="quando">01/12 a 31/01/2027</span><span class="selo"></span></div>
+              <h4>Rematrícula 2027.1</h4>
+              <p>Pelo <a href="portal/index.html">Portal do Aluno &gt; Rematrícula</a>. As mensalidades precisam estar em dia.</p>
+            </li>
+            <li class="evento" data-inicio="2026-12-01" data-fim="2026-12-12">
+              <div class="linha-1"><span class="quando">01 a 12/12</span><span class="selo"></span></div>
+              <h4>Bancas de TCC</h4>
+              <p>Apresentações do TCC II do semestre 2026.2.</p>
+            </li>
+            <li class="evento" data-inicio="2026-12-07" data-fim="2026-12-09">
+              <div class="linha-1"><span class="quando">07 a 09/12</span><span class="selo"></span></div>
+              <h4>Segunda chamada</h4>
+              <p>Peça em até 3 dias úteis após a prova, em Portal do Aluno &gt; Requerimentos &gt; Segunda chamada, anexando a justificativa (por exemplo, atestado).</p>
+            </li>
+            <li class="evento" data-inicio="2026-12-14" data-fim="2026-12-18">
+              <div class="linha-1"><span class="quando">14 a 18/12</span><span class="selo"></span></div>
+              <h4>Provas finais</h4>
+              <p>Para quem ficou com média entre 4,0 e 6,9.</p>
+            </li>
+            <li class="evento" data-inicio="2026-12-19" data-fim="2026-12-19">
+              <div class="linha-1"><span class="quando">19/12</span><span class="selo"></span></div>
+              <h4>Fim do semestre 2026.2</h4>
+              <p>Último dia do semestre, depois do período de provas finais.</p>
+            </li>
+            <li class="evento" data-inicio="2026-12-20" data-fim="2027-02-07">
+              <div class="linha-1"><span class="quando">20/12 a 07/02/2027</span><span class="selo"></span></div>
+              <h4>Recesso</h4>
+              <p>Sem aulas até o começo do semestre 2027.1.</p>
+            </li>
+          </ol>
+        </div>
+
+        <div class="mes">
+          <h3>Fevereiro de 2027</h3>
+          <ol class="eventos">
+            <li class="evento" data-inicio="2027-02-01" data-fim="2027-02-28">
+              <div class="linha-1"><span class="quando">A partir de fevereiro</span><span class="selo"></span></div>
+              <h4>Declaração para o Imposto de Renda</h4>
+              <p>Com os valores pagos em 2026, em Portal do Aluno &gt; Financeiro &gt; Declarações.</p>
+            </li>
+            <li class="evento" data-inicio="2027-02-08" data-fim="2027-02-08">
+              <div class="linha-1"><span class="quando">08/02</span><span class="selo"></span></div>
+              <h4>Início das aulas 2027.1</h4>
+              <p>Primeiro dia letivo do novo semestre.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- =====================================================
+           COLUNA AO LADO: vencimento, simulador e atalhos
+           ===================================================== -->
+      <aside class="lado">
+        <div class="caixa">
+          <p class="sobretitulo" style="color: var(--saturno)">Mensalidade</p>
+          <h3>Próximo vencimento</h3>
+          <p class="destaque-numero" id="proximoVencimento">dia 10</p>
+          <p>A mensalidade vence todo dia 10. Pagando até o vencimento, você tem 5% de desconto de pontualidade. Depois do dia 10, há multa de 2% e juros de 1% ao mês.</p>
+        </div>
+
+        <div class="caixa simulador" id="simulador">
+          <p class="sobretitulo">Simulador</p>
+          <h3>Como está minha média?</h3>
+          <p class="nota">A média do semestre é a média entre a A1 e a A2.</p>
+          <div class="campos">
+            <div>
+              <label for="notaA1">Nota da A1</label>
+              <input class="campo-texto" id="notaA1" type="text" inputmode="decimal" placeholder="ex.: 6,5" autocomplete="off">
+            </div>
+            <div>
+              <label for="notaA2">Nota da A2</label>
+              <input class="campo-texto" id="notaA2" type="text" inputmode="decimal" placeholder="ex.: 7" autocomplete="off">
+            </div>
+          </div>
+          <div id="campoFinal" class="oculto">
+            <label for="notaFinal">Nota da prova final (opcional)</label>
+            <input class="campo-texto" id="notaFinal" type="text" inputmode="decimal" placeholder="ex.: 5" autocomplete="off">
+          </div>
+          <div class="resultado" id="resultadoMedia" role="status">Digite as duas notas, de 0 a 10.</div>
+          <p class="nota" style="margin-top: 10px">Além da nota, é preciso ter pelo menos 75% de frequência em cada disciplina.</p>
+        </div>
+
+        <div class="caixa">
+          <h3>Calendário completo</h3>
+          <p>Prazos de requerimentos e feriados ficam no <a href="portal/index.html">Portal do Aluno &gt; Documentos &gt; Calendário Acadêmico</a>.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       DÚVIDAS (ao vivo da base, só a categoria calendário)
+       ========================================================= -->
+  <section class="bloco alt" id="duvidas">
+    <div class="container">
+      <p class="sobretitulo">Provas, notas e faltas</p>
+      <h2>Dúvidas mais comuns</h2>
+      <p class="sub">As mesmas respostas que a Voyager usa, lidas direto da base de conhecimento.</p>
+      <div data-faq data-faq-categoria="calendario"></div>
+      <div class="botoes" style="margin-top: 24px">
+        <button type="button" class="btn btn-secundario" data-abrir-voyager>Não achei minha dúvida</button>
+        <a href="atendimento.html#perguntas" class="btn btn-secundario">Ver todas as perguntas</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="hz-rodape"></div>
+
+<script src="js/config.js"></script>
+<script src="js/calendario.js"></script>
+<script src="js/faq.js"></script>
+<script src="js/voyager.js"></script>
+</body>
+</html>

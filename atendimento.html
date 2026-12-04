@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Central de Atendimento · Instituto Horizonte</title>
+<meta name="description" content="Canais de atendimento ao aluno do Instituto Horizonte: Voyager 24h, Portal do Aluno, Central presencial e perguntas frequentes.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/voyager.css">
+</head>
+<body data-pagina="atendimento" data-raiz="">
+
+<div id="hz-topo"></div>
+<script src="js/layout.js"></script>
+
+<main id="conteudo">
+  <!-- =========================================================
+       TOPO DA PÁGINA
+       ========================================================= -->
+  <section class="pagina-topo ceu">
+    <div class="container">
+      <ol class="migalhas">
+        <li><a href="index.html">Início</a></li>
+        <li><span aria-current="page">Central de Atendimento</span></li>
+      </ol>
+      <p class="sobretitulo">Central de Atendimento ao Aluno</p>
+      <h1>Como podemos ajudar?</h1>
+      <p class="lead">A Voyager responde na hora, a qualquer momento. Para pedidos formais e casos que precisam de uma pessoa, use o Portal do Aluno ou a Central presencial.</p>
+      <div class="botoes">
+        <button type="button" class="btn btn-primario" data-abrir-voyager>Falar com a Voyager</button>
+        <a href="#perguntas" class="btn btn-secundario">Perguntas frequentes</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       CANAIS
+       ========================================================= -->
+  <section class="bloco">
+    <div class="container">
+      <p class="sobretitulo">Canais</p>
+      <h2>Escolha por onde falar</h2>
+      <p class="sub">Comece pela Voyager: se o seu caso precisar de alguém da equipe, ela mesma encaminha.</p>
+      <div class="canais">
+        <div class="canal voyager">
+          <svg class="icone" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <ellipse cx="16" cy="13" rx="12.5" ry="5" transform="rotate(-12 16 13)" fill="currentColor"/>
+            <path d="M6 13.5L15 4M26.5 9.5L15 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            <circle cx="15" cy="4" r="1.6" fill="currentColor"/>
+            <path d="M17 16.5v2" stroke="currentColor" stroke-width="2"/>
+            <rect x="13" y="18" width="8" height="6" rx="1" fill="currentColor"/>
+            <path d="M21 21l16 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M13 22l-7 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M17 24l-2 13" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+          <span class="etiqueta">24 horas</span>
+          <h3>Voyager</h3>
+          <p>Assistente virtual para calendário, provas, notas e faltas; financeiro; estágio, TCC e horas complementares; matrícula e documentos.</p>
+          <div class="acao"><button type="button" class="btn btn-primario btn-pequeno" data-abrir-voyager>Conversar agora</button></div>
+        </div>
+
+        <div class="canal" style="--cor: var(--terra)">
+          <svg class="icone" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+            <rect x="6" y="8" width="32" height="24" rx="4" stroke="currentColor" stroke-width="2"/>
+            <path d="M6 14h32" stroke="currentColor" stroke-width="2"/>
+            <path d="M12 21h12M12 26h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M16 38h12M22 32v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span class="etiqueta" style="--cor: var(--terra)">Online</span>
+          <h3>Portal do Aluno</h3>
+          <p>Requerimentos, boletos, documentos, notas e rematrícula. Todo pedido formal, como segunda chamada ou trancamento, é aberto por lá.</p>
+          <div class="acao"><a href="portal/index.html" class="btn btn-secundario btn-pequeno">Abrir o Portal</a></div>
+        </div>
+
+        <div class="canal" style="--cor: var(--urano)">
+          <svg class="icone" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+            <path d="M22 40s12-11.5 12-21a12 12 0 0 0-24 0c0 9.5 12 21 12 21z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="22" cy="19" r="4.5" stroke="currentColor" stroke-width="2"/>
+          </svg>
+          <span class="etiqueta" style="--cor: var(--urano)">Presencial</span>
+          <h3>Central de Atendimento</h3>
+          <p>Campus Horizonte · Bloco A, térreo.<br>Segunda a sexta, das 8h às 21h. Sábado, das 8h às 12h.</p>
+          <p class="nota" style="margin-top: 8px">Para negociação de valores, transferência externa, validação do FIES e rematrícula fora do prazo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       QUANDO A VOYAGER CHAMA UMA PESSOA
+       (o mesmo caminho do workflow: ramo "humano" + aceite)
+       ========================================================= -->
+  <section class="bloco alt">
+    <div class="container">
+      <p class="sobretitulo">Atendimento humano</p>
+      <h2>Quando a Voyager chama uma pessoa</h2>
+      <p class="sub">A Voyager não negocia valores nem abre exceções às regras. Nesses casos, ela oferece um atendente.</p>
+      <ol class="passos-humano">
+        <li><strong>Você conta o seu caso</strong>Negociar uma dívida, parcelar mensalidades atrasadas, pedir uma exceção ou relatar algo urgente.</li>
+        <li><strong>A Voyager oferece o encaminhamento</strong>Ela pergunta se você quer ser encaminhado(a) para um atendente da equipe.</li>
+        <li><strong>Você aceita</strong>Responda "sim" e o pedido fica registrado para um atendente continuar o atendimento.</li>
+      </ol>
+      <div class="botoes" style="margin-top: 26px">
+        <button type="button" class="btn btn-secundario" data-perguntar="Quero negociar uma mensalidade atrasada">Ver na prática com a Voyager</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PERGUNTAS FREQUENTES (ao vivo da base_conhecimento)
+       ========================================================= -->
+  <section class="bloco" id="perguntas">
+    <div class="container">
+      <p class="sobretitulo">Perguntas frequentes</p>
+      <h2>As dúvidas mais comuns</h2>
+      <p class="sub">Esta lista vem da mesma base de conhecimento que a Voyager consulta. Quando a equipe atualiza uma resposta, ela muda aqui e no chat ao mesmo tempo.</p>
+      <div data-faq data-faq-controles="sim"></div>
+      <div class="botoes" style="margin-top: 26px">
+        <button type="button" class="btn btn-primario" data-abrir-voyager>Não achei: perguntar para a Voyager</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="hz-rodape"></div>
+
+<script src="js/config.js"></script>
+<script src="js/faq.js"></script>
+<script src="js/voyager.js"></script>
+</body>
+</html>
