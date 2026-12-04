@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Instituto Horizonte · Engenharia e Exploração Espacial</title>
+
+<!-- =============================================================
+     PARTE 1 · ESTILOS DO SITE (modo escuro)
+     Fundo preto "espaço profundo". O verde neon fica para a
+     Voyager e as ações; as cores dos planetas marcam cada seção.
+     ============================================================= -->
+<style>
+  :root {
+    /* base: preto, branco e o verde da Voyager (que agora fica só
+       para a marca, os botões e a própria Voyager) */
+    --espaco: #05070B;
+    --espaco-2: #090C12;
+    --card: #0E131A;
+    --borda: #1C2430;
+    --neon: #3DFF8F;
+    --verde: #2BCF73;
+    --titulo: #F1F4F7;
+    --texto: #B3BDC8;
+    --apagado: #7C8794;
+    /* apoio: as cores do Sistema Solar */
+    --sol: #FFB84D;
+    --mercurio: #B4ADA6;
+    --venus: #EBD3A1;
+    --terra: #6FB2FF;
+    --lua: #CBD3DC;
+    --marte: #FF7A5C;
+    --jupiter: #D9A27A;
+    --saturno: #F2C46D;
+    --urano: #7FE0E6;
+    --netuno: #7C8CFF;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    color: var(--texto);
+    background: var(--espaco);
+    line-height: 1.6;
+  }
+  a { color: inherit; text-decoration: none; }
+  .container { width: min(1160px, 92%); margin: 0 auto; }
+  h1, h2, h3 { color: var(--titulo); line-height: 1.15; }
+  .sobretitulo { color: var(--lua); font-weight: 700; letter-spacing: 3px; text-transform: uppercase; font-size: 0.8rem; margin-bottom: 14px; }
+
+  /* ---------- faixa de aviso ---------- */
+  .faixa { background: #0B0F15; border-bottom: 1px solid var(--borda); color: var(--texto); font-size: 0.88rem; text-align: center; padding: 8px 12px; }
+  .faixa strong { color: var(--titulo); }
+
+  /* ---------- cabeçalho ---------- */
+  header { position: sticky; top: 0; z-index: 10; background: rgba(5, 7, 11, 0.85); backdrop-filter: blur(10px); border-bottom: 1px solid var(--borda); }
+  .topo { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 24px; }
+  .marca { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--titulo); font-size: 1.12rem; white-space: nowrap; }
+  .marca svg { width: 36px; height: 36px; }
+  nav { display: flex; align-items: center; gap: 26px; font-size: 0.96rem; }
+  nav a:hover { color: var(--neon); }
+  .btn-portal { border: 1px solid var(--neon); color: var(--neon); padding: 8px 16px; border-radius: 10px; font-weight: 600; white-space: nowrap; }
+  .btn-portal:hover { background: var(--neon); color: var(--espaco); }
+
+  /* ---------- hero com céu estrelado e horizonte ---------- */
+  .hero { position: relative; overflow: hidden; padding: 96px 0 150px;
+    background:
+      radial-gradient(1.5px 1.5px at 20px 30px, #ffffff 50%, transparent 51%),
+      radial-gradient(1px 1px at 120px 80px, #d6e4ff 50%, transparent 51%),
+      radial-gradient(1px 1px at 200px 160px, #ffffff 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 60px 200px, #ffd9a0 50%, transparent 51%),
+      radial-gradient(1px 1px at 170px 230px, #ffffff 50%, transparent 51%),
+      radial-gradient(1px 1px at 240px 20px, #d6e4ff 50%, transparent 51%),
+      linear-gradient(180deg, #030407 0%, #060910 70%, #08130F 100%);
+    background-size: 260px 260px, 260px 260px, 260px 260px, 260px 260px, 260px 260px, 260px 260px, 100% 100%;
+  }
+  .planeta { position: absolute; left: -20%; right: -20%; bottom: -1060px; height: 1200px; border-radius: 50%;
+    background: radial-gradient(ellipse at 50% 0%, #0C3020 0%, #07100D 35%, #05070B 60%);
+    border-top: 2px solid rgba(61, 255, 143, 0.7);
+    box-shadow: 0 -10px 60px rgba(61, 255, 143, 0.35), 0 -2px 18px rgba(61, 255, 143, 0.5); }
+  .hero .container { position: relative; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center; }
+  .hero .sobretitulo { color: var(--neon); }
+  .hero h1 { font-size: clamp(2.3rem, 4.8vw, 3.6rem); margin-bottom: 18px; }
+  .hero h1 em { font-style: normal; color: var(--neon); }
+  .hero p.lead { font-size: 1.15rem; max-width: 560px; margin-bottom: 30px; }
+  .botoes { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 12px; font-weight: 600; font-size: 1rem; cursor: pointer; border: 1px solid transparent; font-family: inherit; }
+  .btn-primario { background: var(--neon); color: var(--espaco); }
+  .btn-primario:hover { box-shadow: 0 0 24px rgba(61, 255, 143, 0.5); }
+  .btn-secundario { background: transparent; border-color: var(--borda); color: var(--titulo); }
+  .btn-secundario:hover { border-color: var(--neon); color: var(--neon); }
+  .hero-arte { width: 100%; max-width: 440px; justify-self: center; }
+
+  /* números logo abaixo do hero */
+  .numeros { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: -70px; position: relative; }
+  .numero { background: var(--card); border: 1px solid var(--borda); border-radius: 16px; padding: 22px; text-align: center; }
+  .numero strong { display: block; font-size: 2.1rem; color: var(--titulo); line-height: 1.1; }
+  .numero span { font-size: 0.92rem; }
+
+  /* ---------- seções ---------- */
+  section.bloco { padding: 80px 0; }
+  section.bloco.alt { background: var(--espaco-2); border-top: 1px solid var(--borda); border-bottom: 1px solid var(--borda); }
+  .bloco h2 { font-size: 2.1rem; margin-bottom: 10px; }
+  .bloco .sub { margin-bottom: 36px; max-width: 680px; }
+
+  /* missões */
+  .missoes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .missao { --cor: var(--neon); background: var(--card); border: 1px solid var(--borda); border-radius: 18px; padding: 28px; display: grid; grid-template-columns: 88px 1fr; gap: 22px; transition: border-color 0.2s, transform 0.2s; }
+  .missao:hover { border-color: var(--cor); transform: translateY(-3px); }
+  .missao svg { width: 88px; height: 88px; color: var(--cor); }
+  .etiqueta { display: inline-block; font-size: 0.75rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--cor, var(--neon)); border: 1px solid color-mix(in srgb, var(--cor, var(--neon)) 40%, transparent); border-radius: 999px; padding: 3px 10px; margin-bottom: 10px; }
+  .missao h3 { font-size: 1.25rem; margin-bottom: 8px; }
+  .missao p { font-size: 0.97rem; }
+  .missao .status { margin-top: 12px; font-size: 0.85rem; color: var(--apagado); }
+
+  /* linha do tempo */
+  .trajetoria .sobretitulo { color: var(--sol); }
+  .linha-tempo { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; position: relative; padding-left: 112px; }
+  .linha-tempo::before { content: ""; position: absolute; left: 70px; right: 0; top: 27px; height: 2px; background: repeating-linear-gradient(90deg, rgba(255, 184, 77, 0.55) 0 8px, transparent 8px 16px); }
+  .sol { position: absolute; left: 0; top: -12px; width: 78px; height: 78px; filter: drop-shadow(0 0 16px rgba(255, 184, 77, 0.45)); }
+  .marco { position: relative; }
+  .marco svg { display: block; width: 56px; height: 56px; margin-bottom: 12px; }
+  .marco .ano { display: flex; align-items: baseline; gap: 10px; font-size: 1.5rem; font-weight: 700; color: var(--titulo); }
+  .marco .astro { font-size: 0.85rem; font-weight: 600; }
+  .marco p { font-size: 0.95rem; }
+
+  /* avisos */
+  .avisos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .aviso { background: var(--card); border: 1px solid var(--borda); border-radius: 14px; padding: 22px; }
+  .aviso .cabeca { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .aviso .cabeca svg { width: 30px; height: 30px; flex-shrink: 0; }
+  .aviso .data { font-weight: 700; color: var(--sol); font-size: 0.95rem; }
+  .aviso h3 { font-size: 1.08rem; margin-bottom: 6px; }
+  .aviso p { font-size: 0.93rem; }
+
+  /* atendimento */
+  .atendimento { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .atendimento ul { list-style: none; margin: 18px 0 22px; }
+  .atendimento li { padding: 7px 0 7px 28px; position: relative; }
+  .atendimento li::before { content: ""; position: absolute; left: 4px; top: 15px; width: 10px; height: 10px; border-radius: 50%; background: var(--neon); box-shadow: 0 0 8px var(--neon); }
+  .homenagem { font-size: 0.93rem; color: var(--apagado); border-left: 2px solid var(--borda); padding-left: 14px; margin-bottom: 26px; }
+  #atendimento .sobretitulo { color: var(--neon); }
+  .grand-tour { margin-top: 56px; }
+  .grand-tour .rolagem { overflow-x: auto; }
+  .grand-tour svg { display: block; width: 100%; min-width: 720px; height: auto; }
+  .grand-tour figcaption { margin-top: 12px; font-size: 0.93rem; color: var(--apagado); max-width: 720px; }
+  .previa { background: #0A1A12; border: 1px solid var(--borda); border-radius: 20px; padding: 22px; box-shadow: 0 0 40px rgba(61, 255, 143, 0.08); }
+  .previa .linha { padding: 10px 14px; border-radius: 14px; margin-bottom: 10px; font-size: 0.95rem; max-width: 85%; }
+  .previa .bot { background: #0F2419; color: #E3FBEC; border: 1px solid #1E3A2A; }
+  .previa .aluno { background: #1D5C3B; color: #E3FBEC; margin-left: auto; }
+
+  /* cursos */
+  .cursos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .curso { background: var(--card); border: 1px solid var(--borda); border-radius: 14px; padding: 22px; }
+  .curso svg { display: block; width: 44px; height: 44px; margin-bottom: 14px; }
+  .curso .area { font-size: 0.75rem; font-weight: 700; color: var(--apagado); text-transform: uppercase; letter-spacing: 1px; }
+  .curso h3 { margin: 6px 0; font-size: 1.1rem; }
+  .curso p { font-size: 0.93rem; }
+
+  /* rodapé */
+  footer { border-top: 1px solid var(--borda); padding: 40px 0; font-size: 0.9rem; color: var(--apagado); }
+  footer .container { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  footer strong { color: var(--titulo); }
+  .aviso-ficticio { margin-top: 8px; font-size: 0.84rem; max-width: 560px; }
+
+  /* celular e tablet */
+  @media (max-width: 900px) {
+    nav a:not(.btn-portal) { display: none; }
+    .hero .container, .atendimento { grid-template-columns: 1fr; }
+    .hero-arte { max-width: 280px; }
+    .numeros, .avisos, .cursos { grid-template-columns: 1fr 1fr; }
+    .missoes { grid-template-columns: 1fr; }
+    .linha-tempo { grid-template-columns: 1fr 1fr; row-gap: 32px; padding-left: 0; }
+    .linha-tempo::before, .sol { display: none; }
+  }
+  @media (max-width: 560px) {
+    .avisos, .cursos { grid-template-columns: 1fr; }
+    .missao { grid-template-columns: 1fr; }
+    .marca { font-size: 1rem; }
+    .marca svg { width: 30px; height: 30px; }
+    .btn-portal { padding: 7px 12px; font-size: 0.88rem; }
+  }
+</style>
+
+<!-- =============================================================
+     PARTE 2 · ESTILOS DO WIDGET DA VOYAGER
+     Tudo começa com "voy-" para não se misturar com o CSS do
+     site. Assim o widget pode ser colado em qualquer página.
+     ============================================================= -->
+<style>
+  .voy-launcher {
+    position: fixed; right: 24px; bottom: 24px; z-index: 1000;
+    width: 66px; height: 66px; border-radius: 50%; border: none; cursor: pointer;
+    background: #3DFF8F; color: #04100A;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 0 0 0 rgba(61, 255, 143, 0.6);
+    display: flex; align-items: center; justify-content: center;
+    animation: voy-pulso 2.4s ease-out 3;
+    transition: transform 0.2s;
+  }
+  .voy-launcher:hover { transform: scale(1.06); }
+  .voy-launcher svg { width: 42px; height: 42px; }
+  @keyframes voy-pulso {
+    0% { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 0 0 0 rgba(61, 255, 143, 0.6); }
+    100% { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 0 0 20px rgba(61, 255, 143, 0); }
+  }
+
+  /* balão "Dúvidas? Conecte-se com a Voyager" */
+  .voy-dica {
+    position: fixed; right: 102px; bottom: 36px; z-index: 1000;
+    background: #0C1D14; color: #EAF7EF; border: 1px solid #3DFF8F;
+    padding: 10px 34px 10px 14px; border-radius: 14px; font-size: 0.95rem; cursor: pointer;
+    box-shadow: 0 0 20px rgba(61, 255, 143, 0.25);
+    opacity: 0; transform: translateY(8px); pointer-events: none; transition: 0.3s;
+  }
+  .voy-dica.visivel { opacity: 1; transform: translateY(0); pointer-events: auto; }
+  .voy-dica button { position: absolute; right: 8px; top: 6px; background: none; border: none; font-size: 1.1rem; cursor: pointer; color: #7F9A8A; }
+
+  /* a janela do chat */
+  .voy-painel {
+    position: fixed; right: 24px; bottom: 104px; z-index: 1001;
+    width: 390px; height: 600px; max-height: calc(100vh - 128px);
+    background: #0A1A12; color: #E3FBEC;
+    border: 1px solid #2A5A3E; border-radius: 20px; overflow: hidden;
+    display: flex; flex-direction: column;
+    box-shadow: 0 0 50px rgba(61, 255, 143, 0.2), 0 20px 60px rgba(0, 0, 0, 0.6);
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    opacity: 0; transform: translateY(16px) scale(0.98); pointer-events: none; transition: 0.22s ease-out;
+  }
+  .voy-painel.aberto { opacity: 1; transform: none; pointer-events: auto; }
+
+  .voy-topo { display: flex; align-items: center; gap: 10px; padding: 14px 14px 14px 16px; border-bottom: 1px solid #143323; background: linear-gradient(180deg, rgba(61, 255, 143, 0.08), transparent); }
+  .voy-topo svg.logo { width: 36px; height: 36px; flex-shrink: 0; color: #3DFF8F; filter: drop-shadow(0 0 6px rgba(61, 255, 143, 0.7)); }
+  .voy-titulo { flex: 1; min-width: 0; }
+  .voy-titulo strong { display: block; font-size: 1.02rem; }
+  .voy-titulo span { font-size: 0.78rem; color: #8DB3A0; }
+  .voy-status { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #3DFF8F; margin-right: 5px; vertical-align: middle; }
+  .voy-icone { background: transparent; border: 1px solid #143323; color: #8DB3A0; width: 34px; height: 34px; border-radius: 10px; cursor: pointer; font-size: 1rem; }
+  .voy-icone:hover { color: #3DFF8F; border-color: #3DFF8F; }
+
+  .voy-mensagens { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+  .voy-msg { max-width: 85%; padding: 10px 13px; border-radius: 14px; font-size: 0.93rem; line-height: 1.45; word-wrap: break-word; animation: voy-surgir 0.2s ease-out; }
+  @keyframes voy-surgir { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+  .voy-msg.aluno { align-self: flex-end; background: #1D5C3B; border-bottom-right-radius: 4px; }
+  .voy-msg.bot { align-self: flex-start; background: #0F251A; border: 1px solid #143323; border-bottom-left-radius: 4px; }
+  .voy-msg.erro { align-self: flex-start; background: rgba(255, 107, 107, 0.1); border: 1px solid rgba(255, 107, 107, 0.4); color: #FFD6D6; }
+  .voy-digitando { display: flex; gap: 5px; padding: 13px 15px; }
+  .voy-digitando span { width: 7px; height: 7px; border-radius: 50%; background: #3DFF8F; opacity: 0.3; animation: voy-piscar 1.2s infinite; }
+  .voy-digitando span:nth-child(2) { animation-delay: 0.2s; }
+  .voy-digitando span:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes voy-piscar { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+
+  .voy-sugestoes { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 16px 10px; }
+  .voy-sugestoes button { background: transparent; color: #3DFF8F; border: 1px solid rgba(61, 255, 143, 0.4); border-radius: 999px; padding: 6px 11px; font-size: 0.8rem; cursor: pointer; font-family: inherit; }
+  .voy-sugestoes button:hover { background: rgba(61, 255, 143, 0.12); }
+
+  .voy-entrada { display: flex; gap: 8px; padding: 12px; border-top: 1px solid #143323; }
+  .voy-entrada textarea { flex: 1; resize: none; background: #04100A; color: #E3FBEC; border: 1px solid #143323; border-radius: 12px; padding: 10px 12px; font: inherit; font-size: 0.93rem; max-height: 100px; outline: none; }
+  .voy-entrada textarea:focus { border-color: #3DFF8F; }
+  .voy-entrada button { background: #3DFF8F; color: #03150B; border: none; border-radius: 12px; padding: 0 16px; font-weight: 700; cursor: pointer; font-family: inherit; }
+  .voy-entrada button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  /* no celular, o chat ocupa a tela toda */
+  @media (max-width: 600px) {
+    .voy-painel { right: 0; bottom: 0; width: 100%; height: 100%; max-height: none; border-radius: 0; }
+    .voy-dica { right: 98px; max-width: calc(100vw - 120px); }
+  }
+</style>
+</head>
+<body>
+
+<!-- =============================================================
+     PARTE 3 · CONTEÚDO DO SITE (fictício)
+     As datas do calendário batem com a base de conhecimento da
+     Voyager, para o site e o chat dizerem a mesma coisa na demo.
+     ============================================================= -->
+<div class="faixa">Rematrícula 2027.1 aberta até <strong>31 de janeiro</strong> · faça pelo Portal do Aluno</div>
+
+<header>
+  <div class="container topo">
+    <a href="#" class="marca" aria-label="Instituto Horizonte, início">
+      <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path d="M8 32a16 16 0 0 1 32 0" stroke="#3DFF8F" stroke-width="3" stroke-linecap="round"/>
+        <path d="M3 36h42" stroke="#EAF7EF" stroke-width="3" stroke-linecap="round"/>
+        <ellipse cx="24" cy="24" rx="20" ry="7" stroke="#3DFF8F" stroke-width="1.8" opacity="0.6" transform="rotate(-18 24 24)"/>
+        <circle cx="40" cy="14" r="2.6" fill="#EAF7EF"/>
+      </svg>
+      Instituto Horizonte
+    </a>
+    <nav aria-label="Principal">
+      <a href="#missoes">Missões</a>
+      <a href="#avisos">Calendário</a>
+      <a href="#atendimento">Atendimento</a>
+      <a href="#cursos">Cursos</a>
+      <a href="#" class="btn-portal">Portal do Aluno</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- hero -->
+  <section class="hero">
+    <div class="planeta" aria-hidden="true"></div>
+    <div class="container">
+      <div>
+        <p class="sobretitulo">Engenharia · Ciência · Exploração espacial</p>
+        <h1>Formamos quem leva a ciência <em>além do horizonte</em></h1>
+        <p class="lead">Do primeiro semestre ao lançamento: aqui os alunos projetam satélites, testam foguetes e fazem pesquisa de verdade.</p>
+        <div class="botoes">
+          <a href="#missoes" class="btn btn-primario">Conheça as missões</a>
+          <button class="btn btn-secundario" data-abrir-voyager>Tirar uma dúvida agora</button>
+        </div>
+      </div>
+      <svg class="hero-arte" viewBox="0 0 440 360" fill="none" role="img" aria-label="Ilustração de um satélite em órbita ao redor de um planeta">
+        <circle cx="220" cy="200" r="92" fill="#0A2216" stroke="#3DFF8F" stroke-width="2"/>
+        <path d="M150 170c30 10 70 6 110-14M140 214c40 14 100 12 160-10" stroke="#2BCF73" stroke-width="2" opacity="0.5"/>
+        <ellipse cx="220" cy="200" rx="190" ry="62" stroke="#3DFF8F" stroke-width="2" stroke-dasharray="6 8" opacity="0.7" transform="rotate(-14 220 200)"/>
+        <g transform="translate(352 108) rotate(-14)">
+          <rect x="-12" y="-9" width="24" height="18" rx="3" fill="#EAF7EF"/>
+          <rect x="-52" y="-6" width="34" height="12" rx="2" fill="#2BCF73"/>
+          <rect x="18" y="-6" width="34" height="12" rx="2" fill="#2BCF73"/>
+          <path d="M-18 0h6M12 0h6" stroke="#EAF7EF" stroke-width="2"/>
+          <path d="M0 -9v-10" stroke="#EAF7EF" stroke-width="2"/>
+          <circle cx="0" cy="-22" r="3" fill="#3DFF8F"/>
+        </g>
+        <circle cx="60" cy="50" r="2" fill="#EAF7EF"/><circle cx="400" cy="300" r="1.6" fill="#EAF7EF"/>
+        <circle cx="30" cy="290" r="1.4" fill="#9FE8BF"/><circle cx="300" cy="30" r="1.8" fill="#9FE8BF"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- números -->
+  <div class="container numeros">
+    <div class="numero"><strong>3</strong><span>satélites com participação de alunos</span></div>
+    <div class="numero"><strong>9</strong><span>lançamentos de foguetes experimentais</span></div>
+    <div class="numero"><strong>24</strong><span>grupos de pesquisa ativos</span></div>
+    <div class="numero"><strong>1</strong><span>observatório próprio no campus</span></div>
+  </div>
+
+  <!-- missões -->
+  <section class="bloco" id="missoes">
+    <div class="container">
+      <p class="sobretitulo">Missões dos nossos alunos</p>
+      <h2>Projetos que saíram da sala de aula</h2>
+      <p class="sub">Equipes formadas por alunos de diferentes cursos, orientadas por professores, trabalham em projetos reais de engenharia e ciência espacial.</p>
+      <div class="missoes">
+
+        <article class="missao" style="--cor: var(--terra)">
+          <svg viewBox="0 0 88 88" fill="none" aria-hidden="true">
+            <rect x="34" y="34" width="20" height="20" rx="3" stroke="currentColor" stroke-width="2.5"/>
+            <rect x="6" y="38" width="22" height="12" rx="2" stroke="currentColor" stroke-width="2.5"/>
+            <rect x="60" y="38" width="22" height="12" rx="2" stroke="currentColor" stroke-width="2.5"/>
+            <path d="M28 44h6M54 44h6M44 34V22" stroke="currentColor" stroke-width="2.5"/>
+            <circle cx="44" cy="18" r="4" fill="currentColor"/>
+          </svg>
+          <div>
+            <span class="etiqueta">Satélites</span>
+            <h3>HZ-SAT 1 · nanossatélite de observação</h3>
+            <p>Um CubeSat projetado por alunos de Engenharia Aeroespacial e Computação que acompanha focos de queimada e o nível de reservatórios do semiárido.</p>
+            <p class="status">Em órbita desde 2025 · 2 anos de dados públicos</p>
+          </div>
+        </article>
+
+        <article class="missao" style="--cor: var(--marte)">
+          <svg viewBox="0 0 88 88" fill="none" aria-hidden="true">
+            <path d="M44 8c10 10 14 24 14 40v14H30V48c0-16 4-30 14-40z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+            <circle cx="44" cy="36" r="6" stroke="currentColor" stroke-width="2.5"/>
+            <path d="M30 52l-10 12v6l10-4M58 52l10 12v6l-10-4" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M38 66l-2 12M44 66v16M50 66l2 12" stroke="currentColor" opacity="0.6" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+          <div>
+            <span class="etiqueta">Foguetes</span>
+            <h3>Aurora-2 · foguete de sondagem</h3>
+            <p>A equipe de propulsão desenvolveu o motor e a eletrônica de recuperação por paraquedas. No último teste, o foguete passou de 8 km de altitude.</p>
+            <p class="status">Próximo lançamento previsto para 2027</p>
+          </div>
+        </article>
+
+        <article class="missao" style="--cor: var(--saturno)">
+          <svg viewBox="0 0 88 88" fill="none" aria-hidden="true">
+            <path d="M18 54l40-22 8 14-40 22z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M58 32l6-4 8 14-6 4" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M36 62l-8 18M40 60l8 20" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="20" cy="18" r="2.5" fill="#EAF7EF"/><circle cx="70" cy="12" r="2" fill="#EAF7EF"/><circle cx="46" cy="10" r="1.6" fill="#EAF7EF"/>
+          </svg>
+          <div>
+            <span class="etiqueta">Pesquisa</span>
+            <h3>Observatório Horizonte</h3>
+            <p>Alunos de Física e Astronomia acompanham asteroides próximos da Terra e publicam as medições em parceria com redes de observação amadora.</p>
+            <p class="status">Mais de 1.200 noites de observação registradas</p>
+          </div>
+        </article>
+
+        <article class="missao" style="--cor: var(--lua)">
+          <svg viewBox="0 0 88 88" fill="none" aria-hidden="true">
+            <rect x="10" y="16" width="68" height="48" rx="6" stroke="currentColor" stroke-width="2.5"/>
+            <path d="M30 32l-8 8 8 8M58 32l8 8-8 8M48 28l-8 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M30 76h28M44 64v12" stroke="currentColor" opacity="0.6" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+          <div>
+            <span class="etiqueta">Software de voo</span>
+            <h3>Estação de solo e telemetria</h3>
+            <p>Alunos de Ciência da Computação escreveram o software que recebe os dados do HZ-SAT 1 e mostra a telemetria em tempo real para as equipes.</p>
+            <p class="status">Código aberto, mantido pelos alunos</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- linha do tempo: do Sol para fora, um planeta por marco -->
+  <section class="bloco alt trajetoria">
+    <div class="container">
+      <p class="sobretitulo">Nossa trajetória</p>
+      <h2>Da sala de aula à órbita</h2>
+      <p class="sub">Cada missão começou como projeto de disciplina. E cada marco nos levou um planeta mais longe do Sol.</p>
+      <div class="linha-tempo">
+        <svg class="sol" viewBox="0 0 78 78" fill="none" aria-hidden="true"><circle cx="39" cy="39" r="35" stroke="#FFB84D" stroke-width="1.5" stroke-dasharray="3 6" opacity="0.5"/><circle cx="39" cy="39" r="25" fill="#1A1206" stroke="#FFB84D" stroke-width="2.5"/><path d="M27 33q12-6 24 0M26 43q13 5 26 0" stroke="#FFB84D" stroke-width="1.6" opacity="0.45"/></svg>
+        <div class="marco"><svg viewBox="0 0 44 44" fill="none" role="img" aria-label="Mercúrio"><circle cx="22" cy="22" r="9" fill="#090C12" stroke="#B4ADA6" stroke-width="2"/><circle cx="19" cy="20" r="1.8" stroke="#B4ADA6" stroke-width="1.2" opacity="0.7"/><circle cx="25" cy="25" r="1.3" stroke="#B4ADA6" stroke-width="1.2" opacity="0.7"/></svg><p class="ano">2019 <span class="astro" style="color: var(--mercurio)">Mercúrio</span></p><p>Inauguração do Laboratório de Sistemas Espaciais.</p></div>
+        <div class="marco"><svg viewBox="0 0 44 44" fill="none" role="img" aria-label="Vênus"><circle cx="22" cy="22" r="14" fill="#090C12" stroke="#EBD3A1" stroke-width="2"/><path d="M11 18q11-5 22 0M10 25q12 4 24 0" stroke="#EBD3A1" stroke-width="1.6" opacity="0.5"/></svg><p class="ano">2021 <span class="astro" style="color: var(--venus)">Vênus</span></p><p>Primeiro voo de um foguete experimental feito pelos alunos.</p></div>
+        <div class="marco"><svg viewBox="0 0 44 44" fill="none" role="img" aria-label="Terra"><circle cx="22" cy="22" r="15" fill="#090C12" stroke="#6FB2FF" stroke-width="2"/><path d="M14 15c3-1 5 0 6 2s-1 3 0 5 3 2 3 4M27 11c2 2 5 3 6 6M24 31c2-1 5-1 7-3" stroke="#3DFF8F" stroke-width="1.6" stroke-linecap="round" opacity="0.8"/><circle cx="39" cy="7" r="2.2" fill="#CBD3DC"/></svg><p class="ano">2023 <span class="astro" style="color: var(--terra)">Terra</span></p><p>Observatório Horizonte começa a operar no campus.</p></div>
+        <div class="marco"><svg viewBox="0 0 44 44" fill="none" role="img" aria-label="Marte"><circle cx="22" cy="22" r="11" fill="#090C12" stroke="#FF7A5C" stroke-width="2"/><path d="M15.9 14.1q6.1 3 12.1 0" stroke="#FF7A5C" stroke-width="1.4" opacity="0.7"/><circle cx="18.7" cy="23.6" r="2.0" stroke="#FF7A5C" stroke-width="1.2" opacity="0.7"/><circle cx="26.2" cy="26.6" r="1.3" stroke="#FF7A5C" stroke-width="1.2" opacity="0.7"/></svg><p class="ano">2025 <span class="astro" style="color: var(--marte)">Marte</span></p><p>HZ-SAT 1 chega à órbita e transmite os primeiros dados.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- avisos -->
+  <section class="bloco" id="avisos">
+    <div class="container">
+      <p class="sobretitulo">Calendário acadêmico</p>
+      <h2>Avisos</h2>
+      <p class="sub">As próximas datas. O calendário completo fica no Portal do Aluno.</p>
+      <div class="avisos">
+        <div class="aviso"><div class="cabeca"><p class="data">30/11 a 05/12</p><svg viewBox="0 0 40 40" fill="none" role="img" aria-label="Lua crescente"><circle cx="20" cy="20" r="14" fill="#0E131A" stroke="#CBD3DC" stroke-width="1.6"/><path d="M20 6A14 14 0 0 1 20 34A8 14 0 0 0 20 6Z" fill="#CBD3DC"/></svg></div><h3>Semana de A2</h3><p>A data de cada disciplina está em Minhas Disciplinas.</p></div>
+        <div class="aviso"><div class="cabeca"><p class="data">01/12 a 31/01</p><svg viewBox="0 0 40 40" fill="none" role="img" aria-label="Quarto crescente"><circle cx="20" cy="20" r="14" fill="#0E131A" stroke="#CBD3DC" stroke-width="1.6"/><path d="M20 6A14 14 0 0 1 20 34Z" fill="#CBD3DC"/></svg></div><h3>Rematrícula 2027.1</h3><p>Pelo Portal do Aluno, com as mensalidades em dia.</p></div>
+        <div class="aviso"><div class="cabeca"><p class="data">14 a 18/12</p><svg viewBox="0 0 40 40" fill="none" role="img" aria-label="Lua gibosa"><circle cx="20" cy="20" r="14" fill="#0E131A" stroke="#CBD3DC" stroke-width="1.6"/><path d="M20 6A14 14 0 0 1 20 34A8 14 0 0 1 20 6Z" fill="#CBD3DC"/></svg></div><h3>Provas finais</h3><p>Para quem ficou com média entre 4,0 e 6,9.</p></div>
+        <div class="aviso"><div class="cabeca"><p class="data">08/02/2027</p><svg viewBox="0 0 40 40" fill="none" role="img" aria-label="Lua cheia"><circle cx="20" cy="20" r="14" fill="#0E131A" stroke="#CBD3DC" stroke-width="1.6"/><circle cx="20" cy="20" r="14" fill="#CBD3DC"/></svg></div><h3>Início das aulas</h3><p>Primeiro dia letivo do semestre 2027.1.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- atendimento -->
+  <section class="bloco alt" id="atendimento">
+    <div class="container atendimento">
+      <div>
+        <p class="sobretitulo">Central de Atendimento ao Aluno</p>
+        <h2>Conheça a Voyager</h2>
+        <p>Nossa assistente virtual tira dúvidas na hora, sem fila. Ela responde sobre:</p>
+        <ul>
+          <li>Calendário acadêmico, provas, notas e faltas</li>
+          <li>Boletos, pagamentos, bolsas e financiamentos</li>
+          <li>Estágio, TCC e horas complementares</li>
+          <li>Matrícula, trancamento e documentos</li>
+        </ul>
+        <p class="homenagem">Para negociação de valores e casos especiais, ela encaminha você para um atendente.</p>
+        <button class="btn btn-primario" data-abrir-voyager>Conectar com a Voyager</button>
+      </div>
+      <div class="previa" aria-hidden="true">
+        <p class="linha aluno">como tiro a segunda via do boleto?</p>
+        <p class="linha bot">1. Acesse o Portal do Aluno.<br>2. Vá em Financeiro &gt; Boletos.<br>3. Clique em Gerar 2ª via.</p>
+        <p class="linha aluno">valeu!</p>
+        <p class="linha bot">Por nada! Posso ajudar em mais alguma coisa?</p>
+      </div>
+    </div>
+    <div class="container">
+      <figure class="grand-tour">
+        <div class="rolagem">
+        <svg viewBox="0 0 1160 210" fill="none" role="img" aria-label="Rota da sonda Voyager 2: Júpiter em 1979, Saturno em 1981, Urano em 1986 e Netuno em 1989, seguindo depois para o espaço interestelar">
+          <!-- Sol -->
+          <circle cx="-30" cy="108" r="96" stroke="#FFB84D" stroke-width="1.5" stroke-dasharray="3 7" opacity="0.45"/>
+          <circle cx="-30" cy="108" r="78" fill="#1A1206" stroke="#FFB84D" stroke-width="2.5"/>
+          <path d="M8 80q20 10 36 6M10 132q18-6 34 2" stroke="#FFB84D" stroke-width="1.6" opacity="0.45"/>
+          <!-- trajetória da Voyager -->
+          <path d="M70 112Q185 50 300 100Q415 150 530 112Q640 74 750 104Q850 136 950 112Q1015 92 1080 88" stroke="#3DFF8F" stroke-width="2" stroke-dasharray="6 8" opacity="0.75"/>
+          <!-- Júpiter -->
+          <circle cx="300" cy="100" r="36" fill="#090C12" stroke="#D9A27A" stroke-width="2"/>
+          <path d="M269 84q31 6 62 0M265 97q35 6 70 0M268 112q32 6 64 0" stroke="#D9A27A" stroke-width="1.6" opacity="0.5"/>
+          <ellipse cx="312" cy="120" rx="7" ry="4" stroke="#FF7A5C" stroke-width="1.6"/>
+          <text x="300" y="166" text-anchor="middle" fill="#F1F4F7" font-size="16" font-weight="600">Júpiter</text><text x="300" y="186" text-anchor="middle" fill="#7C8794" font-size="14">1979</text>
+          <!-- Saturno -->
+          <g transform="rotate(-16 530 112)">
+            <ellipse cx="530" cy="112" rx="50" ry="12" stroke="#F2C46D" stroke-width="1.8" opacity="0.8"/>
+            <circle cx="530" cy="112" r="24" fill="#090C12" stroke="#F2C46D" stroke-width="2"/>
+            <path d="M511 104h38M508 114h44" stroke="#F2C46D" stroke-width="1.4" opacity="0.45"/>
+            <path d="M480 112A50 12 0 0 0 580 112" stroke="#F2C46D" stroke-width="1.8"/>
+          </g>
+          <text x="530" y="174" text-anchor="middle" fill="#F1F4F7" font-size="16" font-weight="600">Saturno</text><text x="530" y="194" text-anchor="middle" fill="#7C8794" font-size="14">1981</text>
+          <!-- Urano (anéis quase na vertical) -->
+          <g transform="rotate(12 750 104)">
+            <ellipse cx="750" cy="104" rx="8" ry="34" stroke="#7FE0E6" stroke-width="1.4" opacity="0.7"/>
+            <circle cx="750" cy="104" r="19" fill="#090C12" stroke="#7FE0E6" stroke-width="2"/>
+            <path d="M750 70A8 34 0 0 1 750 138" stroke="#7FE0E6" stroke-width="1.4"/>
+          </g>
+          <text x="750" y="163" text-anchor="middle" fill="#F1F4F7" font-size="16" font-weight="600">Urano</text><text x="750" y="183" text-anchor="middle" fill="#7C8794" font-size="14">1986</text>
+          <!-- Netuno -->
+          <circle cx="950" cy="112" r="18" fill="#090C12" stroke="#7C8CFF" stroke-width="2"/>
+          <path d="M935 106q15 5 30 0" stroke="#7C8CFF" stroke-width="1.4" opacity="0.5"/>
+          <ellipse cx="945" cy="118" rx="4.5" ry="2.6" stroke="#7C8CFF" stroke-width="1.4"/>
+          <text x="950" y="160" text-anchor="middle" fill="#F1F4F7" font-size="16" font-weight="600">Netuno</text><text x="950" y="180" text-anchor="middle" fill="#7C8794" font-size="14">1989</text>
+          <!-- a sonda seguindo para fora do Sistema Solar -->
+          <g transform="translate(1086 62) scale(1.15)" color="#3DFF8F">
+            <ellipse cx="16" cy="13" rx="12.5" ry="5" transform="rotate(-12 16 13)" fill="currentColor"/>
+            <path d="M6 13.5L15 4M26.5 9.5L15 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            <circle cx="15" cy="4" r="1.6" fill="currentColor"/>
+            <path d="M17 16.5v2" stroke="currentColor" stroke-width="2"/>
+            <rect x="13" y="18" width="8" height="6" rx="1" fill="currentColor"/>
+            <path d="M21 21l16 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M13 22l-7 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M17 24l-2 13" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+          </g>
+          <text x="1156" y="138" text-anchor="end" fill="#3DFF8F" font-size="14" font-weight="600">espaço interestelar</text>
+        </svg>
+        </div>
+        <figcaption>O nome homenageia as sondas Voyager, lançadas em 1977 e as primeiras a chegar ao espaço interestelar. A Voyager 2 é a única que passou pelos quatro planetas gigantes, nesta rota.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- cursos -->
+  <section class="bloco" id="cursos">
+    <div class="container">
+      <p class="sobretitulo">Graduação</p>
+      <h2>Cursos</h2>
+      <p class="sub">Todos com acesso aos laboratórios e às equipes de missão desde o primeiro ano.</p>
+      <div class="cursos">
+        <div class="curso"><svg viewBox="0 0 44 44" fill="none" role="img" aria-label="Marte"><circle cx="22" cy="22" r="14" fill="#0E131A" stroke="#FF7A5C" stroke-width="2"/><path d="M14.3 11.9q7.7 3 15.4 0" stroke="#FF7A5C" stroke-width="1.4" opacity="0.7"/><circle cx="17.8" cy="24.1" r="2.5" stroke="#FF7A5C" stroke-width="1.2" opacity="0.7"/><circle cx="27.3" cy="27.9" r="1.7" stroke="#FF7A5C" stroke-width="1.2" opacity="0.7"/></svg><p class="area">Engenharia</p><h3>Engenharia Aeroespacial</h3><p>Bacharelado · 10 semestres</p></div>
+        <div class="curso"><svg viewBox="0 0 44 44" fill="none" role="img" aria-label="Terra"><circle cx="22" cy="22" r="13" fill="#0E131A" stroke="#6FB2FF" stroke-width="2"/><path d="M14 15c3-1 5 0 6 2s-1 3 0 5 3 2 3 4M27 11c2 2 5 3 6 6M24 31c2-1 5-1 7-3" stroke="#3DFF8F" stroke-width="1.6" stroke-linecap="round" opacity="0.8"/><ellipse cx="22" cy="22" rx="20.5" ry="7" stroke="#6FB2FF" stroke-width="1.2" stroke-dasharray="3 4" opacity="0.8" transform="rotate(-20 22 22)"/><circle cx="40" cy="15.5" r="2.2" fill="#F1F4F7"/></svg><p class="area">Tecnologia</p><h3>Ciência da Computação</h3><p>Bacharelado · 8 semestres</p></div>
+        <div class="curso"><svg viewBox="0 0 44 44" fill="none" role="img" aria-label="Saturno"><g transform="rotate(-18 22 22)"><ellipse cx="22" cy="22" rx="20" ry="5.5" stroke="#F2C46D" stroke-width="1.6" opacity="0.8"/><circle cx="22" cy="22" r="11" fill="#0E131A" stroke="#F2C46D" stroke-width="2"/><path d="M14 19.5h16" stroke="#F2C46D" stroke-width="1.4" opacity="0.5"/><path d="M2 22A20 5.5 0 0 0 42 22" stroke="#F2C46D" stroke-width="1.6"/></g></svg><p class="area">Ciências</p><h3>Física e Astronomia</h3><p>Bacharelado · 8 semestres</p></div>
+        <div class="curso"><svg viewBox="0 0 44 44" fill="none" role="img" aria-label="Lua"><circle cx="22" cy="22" r="14" fill="#0E131A" stroke="#CBD3DC" stroke-width="2"/><circle cx="17" cy="18" r="3" stroke="#CBD3DC" stroke-width="1.3" opacity="0.7"/><circle cx="27" cy="26" r="2.2" stroke="#CBD3DC" stroke-width="1.3" opacity="0.7"/><circle cx="25" cy="15" r="1.4" stroke="#CBD3DC" stroke-width="1.3" opacity="0.7"/></svg><p class="area">Engenharia</p><h3>Controle e Automação</h3><p>Bacharelado · 10 semestres</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div>
+      <strong>Instituto Horizonte</strong>
+      <p class="aviso-ficticio">Instituição fictícia, criada como case para o Projeto de Extensão de IA Conversacional. Missões, números, datas, cursos e regras deste site são simulados.</p>
+    </div>
+    <div>Central de Atendimento · Portal do Aluno · Voyager 24h</div>
+  </div>
+</footer>
+
+
+<!-- =============================================================
+     PARTE 4 · ESTRUTURA DO WIDGET
+     Botão com uma sonda espacial + balão de dica + janela do chat.
+     ============================================================= -->
+<button class="voy-launcher" id="voyBotao" aria-label="Abrir o chat com a Voyager" aria-expanded="false" aria-controls="voyPainel">
+  <!-- sonda no estilo das Voyager: antena parabólica, corpo e hastes -->
+  <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+    <ellipse cx="16" cy="13" rx="12.5" ry="5" transform="rotate(-12 16 13)" fill="currentColor"/>
+    <path d="M6 13.5L15 4M26.5 9.5L15 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+    <circle cx="15" cy="4" r="1.6" fill="currentColor"/>
+    <path d="M17 16.5v2" stroke="currentColor" stroke-width="2"/>
+    <rect x="13" y="18" width="8" height="6" rx="1" fill="currentColor"/>
+    <path d="M21 21l16 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="37" cy="33" r="1.7" fill="currentColor"/>
+    <path d="M13 22l-7 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    <rect x="1.8" y="26.2" width="6" height="3.4" rx="1" transform="rotate(-38 4.8 27.9)" fill="currentColor"/>
+    <path d="M17 24l-2 13" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+  </svg>
+</button>
+
+<div class="voy-dica" id="voyDica" role="status">
+  Dúvidas? Conecte-se com a Voyager
+  <button id="voyDicaFechar" aria-label="Fechar dica">×</button>
+</div>
+
+<div class="voy-painel" id="voyPainel" role="dialog" aria-label="Chat com a Voyager" aria-hidden="true">
+  <div class="voy-topo">
+    <svg class="logo" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+      <ellipse cx="16" cy="13" rx="12.5" ry="5" transform="rotate(-12 16 13)" fill="currentColor"/>
+      <path d="M6 13.5L15 4M26.5 9.5L15 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+      <circle cx="15" cy="4" r="1.6" fill="currentColor"/>
+      <path d="M17 16.5v2" stroke="currentColor" stroke-width="2"/>
+      <rect x="13" y="18" width="8" height="6" rx="1" fill="currentColor"/>
+      <path d="M21 21l16 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      <circle cx="37" cy="33" r="1.7" fill="currentColor"/>
+      <path d="M13 22l-7 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      <rect x="1.8" y="26.2" width="6" height="3.4" rx="1" transform="rotate(-38 4.8 27.9)" fill="currentColor"/>
+      <path d="M17 24l-2 13" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+    </svg>
+    <div class="voy-titulo">
+      <strong>Voyager</strong>
+      <span><span class="voy-status"></span>Central de Atendimento · online</span>
+    </div>
+    <button class="voy-icone" id="voyNova" title="Nova conversa" aria-label="Começar uma nova conversa">↺</button>
+    <button class="voy-icone" id="voyFechar" title="Fechar" aria-label="Fechar o chat">×</button>
+  </div>
+  <div class="voy-mensagens" id="voyMensagens" aria-live="polite"></div>
+  <div class="voy-sugestoes" id="voySugestoes"></div>
+  <form class="voy-entrada" id="voyForm">
+    <textarea id="voyCampo" rows="1" placeholder="Digite sua dúvida..." aria-label="Sua mensagem"></textarea>
+    <button type="submit" id="voyEnviar">Enviar</button>
+  </form>
+</div>
+
+
+<script>
+/* =============================================================
+   PARTE 5 · LÓGICA DO WIDGET
+   ============================================================= */
+
+/* -------------------------------------------------------------
+   5.1 CONFIGURAÇÃO
+   Só a WEBHOOK_URL precisa ser trocada (Production URL do N8N).
+   ------------------------------------------------------------- */
+const CONFIG = {
+  WEBHOOK_URL: "https://coolname.app.n8n.cloud/webhook/ai-chat",
+  TIMEOUT_MS: 30000,
+  BOAS_VINDAS: "Olá! Eu sou a Voyager, assistente da Central de Atendimento do Instituto Horizonte. Como posso te ajudar hoje?",
+  SUGESTOES: [
+    "Quando começam as aulas?",
+    "Como tiro a segunda via do boleto?",
+    "Como envio meus certificados de horas complementares?"
+  ],
+  DICA_APOS_MS: 1500  // quanto tempo depois de abrir o site o balão aparece
+};
+
+
+/* -------------------------------------------------------------
+   5.2 ID DA CONVERSA (sessionId)
+   Um UUID guardado no navegador, o mesmo esquema do web chat.
+   ------------------------------------------------------------- */
+const CHAVE_SESSAO = "voyager_session_id";
+
+function gerarUUID() {
+  if (window.crypto && typeof crypto.randomUUID === "function") return crypto.randomUUID();
+  const b = crypto.getRandomValues(new Uint8Array(16));
+  b[6] = (b[6] & 0x0f) | 0x40;
+  b[8] = (b[8] & 0x3f) | 0x80;
+  const h = [...b].map(x => x.toString(16).padStart(2, "0")).join("");
+  return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
+}
+
+function obterSessionId() {
+  let id = null;
+  try { id = localStorage.getItem(CHAVE_SESSAO); } catch (e) {}
+  if (!id) {
+    id = gerarUUID();
+    try { localStorage.setItem(CHAVE_SESSAO, id); } catch (e) {}
+  }
+  return id;
+}
+
+let sessionId = obterSessionId();
+
+
+/* -------------------------------------------------------------
+   5.3 REFERÊNCIAS AOS ELEMENTOS
+   ------------------------------------------------------------- */
+const botao      = document.getElementById("voyBotao");
+const painel     = document.getElementById("voyPainel");
+const dica       = document.getElementById("voyDica");
+const lista      = document.getElementById("voyMensagens");
+const sugestoes  = document.getElementById("voySugestoes");
+const formulario = document.getElementById("voyForm");
+const campo      = document.getElementById("voyCampo");
+const btnEnviar  = document.getElementById("voyEnviar");
+
+let aguardando = false;
+let dicaDispensada = false;
+
+
+/* -------------------------------------------------------------
+   5.4 ABRIR E FECHAR O CHAT
+   ------------------------------------------------------------- */
+function abrirChat() {
+  painel.classList.add("aberto");
+  painel.setAttribute("aria-hidden", "false");
+  botao.setAttribute("aria-expanded", "true");
+  botao.setAttribute("aria-label", "Fechar o chat com a Voyager");
+  esconderDica();
+  setTimeout(() => campo.focus(), 150);
+}
+
+function fecharChat() {
+  painel.classList.remove("aberto");
+  painel.setAttribute("aria-hidden", "true");
+  botao.setAttribute("aria-expanded", "false");
+  botao.setAttribute("aria-label", "Abrir o chat com a Voyager");
+  botao.focus();
+}
+
+function alternarChat() {
+  painel.classList.contains("aberto") ? fecharChat() : abrirChat();
+}
+
+function esconderDica() {
+  dicaDispensada = true;
+  dica.classList.remove("visivel");
+}
+
+
+/* -------------------------------------------------------------
+   5.5 FORMATAÇÃO SEGURA DO TEXTO
+   Escapa o HTML primeiro (proteção contra XSS), troca os espaços
+   especiais do modelo por espaço normal e só então aplica
+   **negrito** e quebras de linha.
+   ------------------------------------------------------------- */
+function escaparHTML(texto) {
+  return texto
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function formatar(texto) {
+  return escaparHTML(texto)
+    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/[   ]/g, " ")
+    .replace(/\n/g, "<br>");
+}
+
+
+/* -------------------------------------------------------------
+   5.6 DESENHAR NA TELA
+   ------------------------------------------------------------- */
+function adicionarMensagem(texto, tipo) {
+  const div = document.createElement("div");
+  div.className = `voy-msg ${tipo}`;
+  if (tipo === "aluno") div.textContent = texto;
+  else div.innerHTML = formatar(texto);
+  lista.appendChild(div);
+  lista.scrollTop = lista.scrollHeight;
+}
+
+function mostrarDigitando() {
+  const div = document.createElement("div");
+  div.className = "voy-msg bot voy-digitando";
+  div.id = "voyDigitando";
+  div.innerHTML = "<span></span><span></span><span></span>";
+  lista.appendChild(div);
+  lista.scrollTop = lista.scrollHeight;
+}
+
+function esconderDigitando() {
+  const div = document.getElementById("voyDigitando");
+  if (div) div.remove();
+}
+
+function mostrarSugestoes() {
+  sugestoes.innerHTML = "";
+  CONFIG.SUGESTOES.forEach(texto => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = texto;
+    b.addEventListener("click", () => enviar(texto));
+    sugestoes.appendChild(b);
+  });
+}
+
+function bloquear(sim) {
+  aguardando = sim;
+  btnEnviar.disabled = sim;
+}
+
+
+/* -------------------------------------------------------------
+   5.7 CONVERSA COM O N8N
+   Envia {sessionId, mensagem} e espera {resposta} de volta.
+   ------------------------------------------------------------- */
+async function perguntarAoN8N(mensagem) {
+  const controle = new AbortController();
+  const timer = setTimeout(() => controle.abort(), CONFIG.TIMEOUT_MS);
+  try {
+    const r = await fetch(CONFIG.WEBHOOK_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ sessionId, mensagem }),
+      signal: controle.signal
+    });
+    if (!r.ok) throw new Error(`O N8N respondeu com status ${r.status}`);
+    const dados = await r.json();
+    const item = Array.isArray(dados) ? dados[0] : dados;
+    if (!item || typeof item.resposta !== "string") throw new Error("Resposta sem o campo 'resposta'");
+    return item.resposta;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+
+/* -------------------------------------------------------------
+   5.8 FLUXO DE ENVIO
+   ------------------------------------------------------------- */
+async function enviar(textoDireto) {
+  const texto = (textoDireto ?? campo.value).trim();
+  if (!texto || aguardando) return;
+
+  adicionarMensagem(texto, "aluno");
+  campo.value = "";
+  ajustarAltura();
+  sugestoes.innerHTML = "";
+  bloquear(true);
+  mostrarDigitando();
+
+  try {
+    if (CONFIG.WEBHOOK_URL.startsWith("COLE_AQUI")) throw new Error("WEBHOOK_URL ainda não foi configurada");
+    const resposta = await perguntarAoN8N(texto);
+    esconderDigitando();
+    adicionarMensagem(resposta, "bot");
+  } catch (erro) {
+    esconderDigitando();
+    console.error("[Voyager] Falha ao falar com o N8N:", erro);
+    adicionarMensagem(
+      erro.name === "AbortError"
+        ? "A resposta está demorando mais que o normal. Tente de novo em instantes."
+        : "Não consegui me conectar agora. Tente novamente em alguns instantes.",
+      "erro"
+    );
+  } finally {
+    bloquear(false);
+    campo.focus();
+  }
+}
+
+
+/* -------------------------------------------------------------
+   5.9 EVENTOS
+   ------------------------------------------------------------- */
+botao.addEventListener("click", alternarChat);
+document.getElementById("voyFechar").addEventListener("click", fecharChat);
+document.getElementById("voyDicaFechar").addEventListener("click", e => { e.stopPropagation(); esconderDica(); });
+dica.addEventListener("click", abrirChat);
+
+// Qualquer botão do site com data-abrir-voyager abre o chat
+document.querySelectorAll("[data-abrir-voyager]").forEach(b => b.addEventListener("click", abrirChat));
+
+// Esc fecha o chat
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && painel.classList.contains("aberto")) fecharChat();
+});
+
+formulario.addEventListener("submit", e => { e.preventDefault(); enviar(); });
+campo.addEventListener("keydown", e => {
+  if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); enviar(); }
+});
+
+function ajustarAltura() {
+  campo.style.height = "auto";
+  campo.style.height = campo.scrollHeight + "px";
+}
+campo.addEventListener("input", ajustarAltura);
+
+// Nova conversa: outro sessionId e tela limpa
+document.getElementById("voyNova").addEventListener("click", () => {
+  if (aguardando) return;
+  sessionId = gerarUUID();
+  try { localStorage.setItem(CHAVE_SESSAO, sessionId); } catch (e) {}
+  iniciar();
+  campo.focus();
+});
+
+
+/* -------------------------------------------------------------
+   5.10 INÍCIO
+   ------------------------------------------------------------- */
+function iniciar() {
+  lista.innerHTML = "";
+  adicionarMensagem(CONFIG.BOAS_VINDAS, "bot");
+  mostrarSugestoes();
+}
+
+iniciar();
+setTimeout(() => { if (!dicaDispensada) dica.classList.add("visivel"); }, CONFIG.DICA_APOS_MS);
+</script>
+</body>
+</html>
