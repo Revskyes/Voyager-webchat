@@ -54,9 +54,25 @@
       "Como faço a rematrícula?",
       "Como pego meu histórico escolar?",
       "Como tranco a matrícula?"
+    ],
+    // áreas do portal (data-voy-contexto no <body>)
+    academico: [
+      "Perdi uma prova. Tem segunda chamada?",
+      "Minha nota está errada. O que eu faço?",
+      "Quantas faltas eu posso ter?"
+    ],
+    financeiro: [
+      "Como tiro a segunda via do boleto?",
+      "Paguei atrasado. Tem multa?",
+      "Quero negociar uma mensalidade atrasada"
+    ],
+    estagio: [
+      "Como formalizo um estágio?",
+      "Quais atividades valem como horas complementares?",
+      "Como escolho meu orientador de TCC?"
     ]
   };
-  const contexto = document.body.dataset.pagina || "inicio";
+  const contexto = document.body.dataset.voyContexto || document.body.dataset.pagina || "inicio";
   const sugestoesDaPagina = SUGESTOES[contexto] || SUGESTOES.inicio;
 
 
@@ -215,9 +231,10 @@
 
   /* -----------------------------------------------------------
      7. FORMATAÇÃO SEGURA DO TEXTO
-     Escapa o HTML primeiro (proteção contra XSS), troca os espaços
-     especiais do modelo por espaço normal e só então aplica
-     **negrito** e quebras de linha.
+     Escapa o HTML primeiro (proteção contra XSS), transforma os
+     caminhos do portal em links, troca os espaços especiais do
+     modelo por espaço normal e só então aplica **negrito** e
+     quebras de linha.
      ----------------------------------------------------------- */
   function escaparHTML(texto) {
     return texto
@@ -228,8 +245,15 @@
       .replace(/'/g, "&#39;");
   }
 
+  // Caminhos como "Portal do Aluno > Financeiro > Boletos" viram links
+  // para a página certa do portal (js/caminhos.js). Roda depois de
+  // escapar o HTML, então só cria as tags <a> que ele mesmo monta.
+  function linkificar(html) {
+    return window.HZ_CAMINHOS ? window.HZ_CAMINHOS.linkificarHTML(html) : html;
+  }
+
   function formatar(texto) {
-    return escaparHTML(texto)
+    return linkificar(escaparHTML(texto))
       .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
       .replace(/[    ]/g, " ")
       .replace(/\n/g, "<br>");

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Requerimentos · Portal do Aluno · Instituto Horizonte</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/portal.css">
+<link rel="stylesheet" href="../css/voyager.css">
+</head>
+<!-- =============================================================
+     PORTAL DO ALUNO · REQUERIMENTOS
+     O menu lateral é montado pelo js/portal.js dentro de
+     <aside id="portal-menu">. Os dados do aluno fictício e as
+     funções usadas no script do fim da página vêm de HZP.
+     ============================================================= -->
+<body data-pagina="portal" data-raiz="../" data-portal="requerimentos" data-voy-contexto="academico">
+
+<div id="hz-topo"></div>
+<script src="../js/layout.js"></script>
+<script src="../js/portal.js"></script>
+
+<main id="conteudo" class="portal">
+  <div class="container portal-grade">
+    <aside id="portal-menu"></aside>
+    <div class="portal-conteudo">
+      <ol class="migalhas">
+        <li><a href="painel.html">Portal do Aluno</a></li>
+        <li><span aria-current="page">Requerimentos</span></li>
+      </ol>
+      <h1>Requerimentos</h1>
+      <p class="lead">Pedidos formais à secretaria e à coordenação. Cada requerimento recebe um número de protocolo para você acompanhar.</p>
+
+      <!-- ============ NOVO REQUERIMENTO ============ -->
+      <section class="secao" id="novo">
+        <h2>Novo requerimento</h2>
+        <form class="formulario" id="formRequerimento" novalidate>
+          <div class="campo">
+            <label for="tipoRequerimento">Tipo de requerimento</label>
+            <select class="campo-texto" id="tipoRequerimento"></select>
+          </div>
+          <p class="form-msg" id="regraTipo" style="margin-top:14px"></p>
+          <div class="form-grade" id="camposTipo" style="margin-top:14px"></div>
+          <div class="form-rodape">
+            <button type="submit" class="btn btn-primario">Enviar requerimento</button>
+            <span class="nota">Na demonstração, os arquivos anexados não saem do seu computador: só o nome fica registrado.</span>
+          </div>
+          <div class="form-msg" id="msgRequerimento" hidden></div>
+        </form>
+      </section>
+
+      <!-- ============ MEUS REQUERIMENTOS ============ -->
+      <section class="secao" id="meus">
+        <h2>Meus requerimentos</h2>
+        <p class="sub">Inclui os pedidos feitos em outras áreas, como negociação, TCE, proposta de TCC e certificados.</p>
+        <div id="listaRequerimentos"></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<div id="hz-rodape"></div>
+
+<script src="../js/config.js"></script>
+<script src="../js/caminhos.js"></script>
+<script src="../js/voyager.js"></script>
+<script>
+/* -------------------------------------------------------------
+   REQUERIMENTOS
+   Cada tipo tem: título, a regra da base de conhecimento, os
+   campos do formulário e uma função "validar" que aplica a regra
+   (prazos, mensalidades em dia etc.) antes de gerar o protocolo.
+   ------------------------------------------------------------- */
+(function () {
+  const esc = HZP.escapar;
+  const $ = id => document.getElementById(id);
+  const a = HZP.aluno();
+
+  /* 1. PEDAÇOS DE FORMULÁRIO QUE SE REPETEM ------------------- */
+  const opcoesDisciplinas = HZP.DISCIPLINAS.map(d => `<option value="${d.codigo}">${esc(d.nome)}</option>`).join("");
+  const campoDisciplina = () => `<div class="campo"><label for="rDisciplina">Disciplina</label><select class="campo-texto" id="rDisciplina">${opcoesDisciplinas}</select></div>`;
+  const campoAvaliacao = () => `<div class="campo"><label for="rAvaliacao">Avaliação</label><select class="campo-texto" id="rAvaliacao"><option value="a2">A2</option><option value="a1">A1</option></select></div>`;
+  const campoTexto = (id, rotulo, dica) => `<div class="campo inteiro"><label for="${id}">${rotulo}</label><textarea class="campo-texto" id="${id}" maxlength="800" placeholder="${dica || ""}"></textarea></div>`;
+  const campoArquivo = (id, rotulo) => `<div class="campo"><label for="${id}">${rotulo}</label><input class="campo-texto" type="file" id="${id}" accept=".pdf,.jpg,.jpeg,.png"></div>`;
+  const campoData = (id, rotulo) => `<div class="campo"><label for="${id}">${rotulo}</label><input class="campo-texto" type="date" id="${id}"></div>`;
+
+  const erro = texto => ({ erro: texto });
+  const disciplina = () => HZP.DISCIPLINAS.find(d => d.codigo === $("rDisciplina").value);
+  const nomeAv = v => v.toUpperCase();
+  const remat = HZP.HOJE >= "2026-12-01" && HZP.HOJE <= "2027-01-31";
+
+  /* 2. OS TIPOS DE REQUERIMENTO -------------------------------- */
+  const TIPOS = {
+    "segunda-chamada": {
+      titulo: "Segunda chamada",
+      regra: "Peça em até 3 dias úteis após a prova, anexando a justificativa (por exemplo, atestado). A segunda chamada de 2026.2 acontece de 07 a 09/12.",
+      campos: () => campoDisciplina() + campoAvaliacao() + campoTexto("rTexto", "Justificativa", "Ex.: estava doente no dia da prova.") + campoArquivo("rAnexo", "Comprovante (ex.: atestado)"),
+      validar() {
+        const d = disciplina(), av = d[$("rAvaliacao").value];
+        if (av.data > HZP.HOJE) return erro(`A ${nomeAv($("rAvaliacao").value)} de ${d.nome} ainda não aconteceu (${HZP.br(av.data)}).`);
+        if (HZP.diasUteisDesde(av.data) > 3) return erro(`O prazo de 3 dias úteis terminou em ${HZP.br(HZP.somarDiasUteis(av.data, 3))}. Procure a Central de Atendimento.`);
+        if (!$("rTexto").value.trim()) return erro("Escreva a justificativa.");
+        if (!HZP.nomeArquivo($("rAnexo"))) return erro("Anexe o comprovante da justificativa.");
+        return { resumo: `${d.nome} · ${nomeAv($("rAvaliacao").value)} de ${HZP.br(av.data)} · anexo: ${HZP.nomeArquivo($("rAnexo"))}`, prazo: "Segunda chamada de 07 a 09/12" };
+      }
+    },
+
+    "revisao-nota": {
+      titulo: "Revisão de nota",
+      regra: "Primeiro fale com o professor da disciplina. Se não resolver, peça a revisão em até 5 dias úteis após a divulgação da nota.",
+      campos: () => campoDisciplina() + campoAvaliacao() + campoTexto("rTexto", "Por que a nota deve ser revista?") +
+        `<label class="marcar campo inteiro"><input type="checkbox" id="rConversou"> Já conversei com o professor e não resolveu.</label>`,
+      validar() {
+        const d = disciplina(), qual = $("rAvaliacao").value, av = d[qual];
+        if (!HZP.liberada(av)) return erro(`A nota da ${nomeAv(qual)} de ${d.nome} ainda não foi divulgada. Ela sai até ${HZP.br(av.liberada)}.`);
+        if (HZP.diasUteisDesde(av.liberada) > 5) return erro(`O prazo de 5 dias úteis terminou em ${HZP.br(HZP.somarDiasUteis(av.liberada, 5))}. Procure a Central de Atendimento.`);
+        if (!$("rConversou").checked) return erro("Antes de pedir a revisão, fale com o professor da disciplina.");
+        if (!$("rTexto").value.trim()) return erro("Explique o motivo do pedido.");
+        return { resumo: `${d.nome} · ${nomeAv(qual)} (nota ${HZP.nota(av.nota)}) · ${$("rTexto").value.trim()}`, prazo: "Em análise pela coordenação" };
+      }
+    },
+
+    "red": {
+      titulo: "Regime de Exercícios Domiciliares",
+      regra: "Para casos previstos em lei, como doenças que exigem afastamento longo. Peça em até 5 dias úteis após o início do afastamento. O atestado sozinho não abona faltas.",
+      campos: () => campoData("rInicio", "Início do afastamento") + campoData("rRetorno", "Previsão de retorno") + campoArquivo("rAnexo", "Atestado ou laudo"),
+      validar() {
+        const ini = $("rInicio").value, fim = $("rRetorno").value;
+        if (!ini || !fim) return erro("Informe o início do afastamento e a previsão de retorno.");
+        if (fim <= ini) return erro("A previsão de retorno precisa ser depois do início do afastamento.");
+        if (ini <= HZP.HOJE && HZP.diasUteisDesde(ini) > 5) return erro(`O prazo de 5 dias úteis terminou em ${HZP.br(HZP.somarDiasUteis(ini, 5))}. Procure a Central de Atendimento.`);
+        if (!HZP.nomeArquivo($("rAnexo"))) return erro("Anexe o atestado ou laudo.");
+        return { resumo: `Afastamento de ${HZP.br(ini)} a ${HZP.br(fim)} · anexo: ${HZP.nomeArquivo($("rAnexo"))}`, prazo: "Em análise pela coordenação" };
+      }
+    },
+
+    "trancamento": {
+      titulo: "Trancamento",
+      regra: "No trancamento, você pausa o curso e mantém a vaga. É preciso estar com as mensalidades em dia, e o trancamento pode durar até 4 semestres seguidos. As mensalidades vencidas até o pedido continuam devidas; a partir do mês seguinte, não há mais cobrança.",
+      campos: () => `<div class="campo"><label for="rSemestres">Por quantos semestres?</label><select class="campo-texto" id="rSemestres">
+          <option value="1">1 semestre</option><option value="2">2 semestres</option><option value="3">3 semestres</option><option value="4">4 semestres</option></select></div>` +
+        campoTexto("rTexto", "Motivo (opcional)") +
+        `<label class="marcar campo inteiro"><input type="checkbox" id="rCiente"> Entendi que as mensalidades vencidas até o pedido continuam devidas.</label>`,
+      validar() {
+        if (!HZP.emDia()) return erro(`Para trancar, as mensalidades precisam estar em dia. Regularize em <a href="financeiro.html#boletos">Financeiro</a> ou peça uma <a href="financeiro.html#negociacao">Negociação</a>.`);
+        if (!$("rCiente").checked) return erro("Confirme que entendeu a regra das mensalidades.");
+        const n = $("rSemestres").value;
+        return { resumo: `Trancamento por ${n} semestre(s)${$("rTexto").value.trim() ? " · " + $("rTexto").value.trim() : ""}`, prazo: "Em análise pela secretaria" };
+      }
+    },
+
+    "aproveitamento": {
+      titulo: "Aproveitamento de disciplinas",
+      regra: "Anexe o histórico e as ementas das disciplinas que você já cursou. A análise leva até 30 dias.",
+      campos: () => `<div class="campo"><label for="rDisciplinaMatriz">Disciplina que quer aproveitar</label><select class="campo-texto" id="rDisciplinaMatriz">${
+          HZP.MATRIZ.slice(a.semestre - 1).flat().map(n => `<option>${esc(n)}</option>`).join("")}</select></div>` +
+        `<div class="campo"><label for="rOrigem">Instituição onde cursou</label><input class="campo-texto" id="rOrigem" maxlength="120"></div>` +
+        campoArquivo("rHistorico", "Histórico escolar") + campoArquivo("rEmentas", "Ementas das disciplinas"),
+      validar() {
+        if (!$("rOrigem").value.trim()) return erro("Informe a instituição onde você cursou a disciplina.");
+        if (!HZP.nomeArquivo($("rHistorico")) || !HZP.nomeArquivo($("rEmentas"))) return erro("Anexe o histórico e as ementas.");
+        return { resumo: `${$("rDisciplinaMatriz").value} · cursada em ${$("rOrigem").value.trim()}`, prazo: "Análise em até 30 dias" };
+      }
+    },
+
+    "transferencia-interna": {
+      titulo: "Transferência interna (troca de curso ou turno)",
+      regra: "Feita durante o período de rematrícula (01/12/2026 a 31/01/2027). A troca depende de vagas no curso ou turno desejado.",
+      campos: () => `<div class="campo"><label for="rCurso">Curso desejado</label><select class="campo-texto" id="rCurso">
+          ${["Ciência da Computação", "Engenharia Aeroespacial", "Física e Astronomia", "Controle e Automação"].map(c => `<option>${c}</option>`).join("")}</select></div>
+        <div class="campo"><label for="rTurno">Turno desejado</label><select class="campo-texto" id="rTurno"><option>Noite</option><option>Manhã</option></select></div>`,
+      validar() {
+        if (!remat) return erro("A transferência interna só pode ser pedida durante a rematrícula (01/12 a 31/01).");
+        const curso = $("rCurso").value, turno = $("rTurno").value;
+        if (curso === a.curso && turno === a.turno) return erro(`Você já está em ${a.curso}, turno ${a.turno}. Escolha outro curso ou outro turno.`);
+        return { resumo: `De ${a.curso} (${a.turno}) para ${curso} (${turno})`, prazo: "Depende de vagas no curso ou turno desejado" };
+      }
+    },
+
+    "comprovante": {
+      titulo: "Financeiro · Comprovante de pagamento",
+      regra: "O boleto leva até 3 dias úteis para ser reconhecido; o Pix é imediato. Se depois desse prazo a mensalidade continuar em aberto, envie o comprovante.",
+      campos: () => `<div class="campo"><label for="rMensalidade">Mensalidade</label><select class="campo-texto" id="rMensalidade">${
+          HZP.mensalidades().slice().reverse().map(m => `<option value="${m.id}">${m.ref}</option>`).join("")}</select></div>` +
+        `<div class="campo"><label for="rForma">Forma de pagamento</label><select class="campo-texto" id="rForma"><option>Boleto</option><option>Pix</option><option>Cartão</option></select></div>` +
+        campoData("rDataPagamento", "Data do pagamento") + campoArquivo("rAnexo", "Comprovante"),
+      validar() {
+        const m = HZP.mensalidades().find(x => x.id === $("rMensalidade").value);
+        const dia = $("rDataPagamento").value;
+        if (m.situacao.texto === "Paga") return erro(`A mensalidade de ${m.ref} já aparece como paga.`);
+        if (!dia || dia > HZP.HOJE) return erro("Informe a data em que você pagou.");
+        if ($("rForma").value === "Boleto" && HZP.diasUteisDesde(dia) < 3)
+          return erro(`O boleto leva até 3 dias úteis para ser reconhecido. Se continuar em aberto depois de ${HZP.br(HZP.somarDiasUteis(dia, 3))}, envie o comprovante.`);
+        if (!HZP.nomeArquivo($("rAnexo"))) return erro("Anexe o comprovante.");
+        return { resumo: `${m.ref} · pago em ${HZP.br(dia)} por ${$("rForma").value} · anexo: ${HZP.nomeArquivo($("rAnexo"))}`, prazo: "Em análise pela equipe financeira" };
+      }
+    },
+
+    "nome-social": {
+      titulo: "Nome social ou mudança de nome",
+      regra: "Endereço, telefone e e-mail você atualiza em Meus dados. Para mudança de nome ou inclusão de nome social, use este requerimento.",
+      campos: () => `<div class="campo"><label for="rPedidoNome">Pedido</label><select class="campo-texto" id="rPedidoNome"><option>Inclusão de nome social</option><option>Mudança de nome</option></select></div>
+        <div class="campo"><label for="rNome">Nome</label><input class="campo-texto" id="rNome" maxlength="120"></div>` +
+        campoArquivo("rAnexo", "Documento (obrigatório para mudança de nome)"),
+      validar() {
+        const pedido = $("rPedidoNome").value, nome = $("rNome").value.trim();
+        if (!nome) return erro("Informe o nome.");
+        if (pedido === "Mudança de nome" && !HZP.nomeArquivo($("rAnexo"))) return erro("Para mudança de nome, anexe o documento com o nome novo.");
+        return { resumo: `${pedido}: ${nome}`, prazo: "Em análise pela secretaria" };
+      }
+    }
+  };
+
+  /* 3. TROCA DE TIPO --------------------------------------------- */
+  const sel = $("tipoRequerimento");
+  sel.innerHTML = Object.entries(TIPOS).map(([v, t]) => `<option value="${v}">${t.titulo}</option>`).join("");
+  const pedido = new URLSearchParams(location.search).get("tipo");
+  if (pedido && TIPOS[pedido]) sel.value = pedido;
+
+  function mostrarTipo() {
+    const t = TIPOS[sel.value];
+    $("regraTipo").className = "form-msg";
+    $("regraTipo").textContent = t.regra;
+    $("camposTipo").innerHTML = t.campos();
+    $("msgRequerimento").hidden = true;
+  }
+  sel.addEventListener("change", mostrarTipo);
+
+  /* 4. ENVIO ----------------------------------------------------- */
+  $("formRequerimento").addEventListener("submit", e => {
+    e.preventDefault();
+    const t = TIPOS[sel.value];
+    const r = t.validar();
+    const msg = $("msgRequerimento");
+    if (r.erro) return HZP.mensagem(msg, "erro", r.erro);
+    const novo = HZP.criarRequerimento({ tipo: sel.value, titulo: t.titulo, resumo: r.resumo, prazo: r.prazo });
+    mostrarTipo();
+    HZP.mensagem(msg, "ok", `<strong>Requerimento enviado.</strong> Protocolo ${novo.protocolo}. ${esc(r.prazo)}.`);
+    desenharLista();
+  });
+
+  /* 5. MEUS REQUERIMENTOS ---------------------------------------- */
+  function desenharLista() {
+    const lista = HZP.requerimentos();
+    $("listaRequerimentos").innerHTML = !lista.length
+      ? `<div class="cartao"><p>Nenhum requerimento por enquanto.</p></div>`
+      : `<div class="tabela-caixa"><table class="tabela">
+          <thead><tr><th>Protocolo</th><th>Pedido</th><th>Aberto em</th><th>Situação</th><th>Prazo</th></tr></thead>
+          <tbody>${lista.map(r => `<tr>
+            <td><strong>${esc(r.protocolo)}</strong></td>
+            <td><strong>${esc(r.titulo)}</strong><span class="menor">${esc(r.resumo)}</span></td>
+            <td>${HZP.br(HZP.iso(new Date(r.criadoEm)))}</td>
+            <td><span class="tag info">${esc(r.status)}</span></td>
+            <td><span class="menor" style="color:var(--texto)">${esc(r.prazo)}</span></td></tr>`).join("")}</tbody></table></div>`;
+  }
+
+  mostrarTipo();
+  desenharLista();
+})();
+</script>
+</body>
+</html>

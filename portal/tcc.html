@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TCC · Portal do Aluno · Instituto Horizonte</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/portal.css">
+<link rel="stylesheet" href="../css/voyager.css">
+</head>
+<!-- =============================================================
+     PORTAL DO ALUNO · TCC
+     O menu lateral é montado pelo js/portal.js dentro de
+     <aside id="portal-menu">. Os dados do aluno fictício e as
+     funções usadas no script do fim da página vêm de HZP.
+     ============================================================= -->
+<body data-pagina="portal" data-raiz="../" data-portal="tcc" data-voy-contexto="estagio">
+
+<div id="hz-topo"></div>
+<script src="../js/layout.js"></script>
+<script src="../js/portal.js"></script>
+
+<main id="conteudo" class="portal">
+  <div class="container portal-grade">
+    <aside id="portal-menu"></aside>
+    <div class="portal-conteudo">
+      <ol class="migalhas">
+        <li><a href="painel.html">Portal do Aluno</a></li>
+        <li><span aria-current="page">TCC</span></li>
+      </ol>
+      <h1>TCC</h1>
+      <p class="lead">O TCC é dividido em TCC I e TCC II, cursados nos últimos semestres, conforme a matriz do seu curso. Ele segue as normas da ABNT.</p>
+
+      <section class="secao">
+        <div class="cartoes">
+          <div class="cartao"><span class="rotulo">Seu TCC I</span><h3 id="quandoTcc"></h3><p>No 7º semestre. O TCC II vem no 8º.</p></div>
+          <div class="cartao"><span class="rotulo">Formato</span><h3>Normas da ABNT</h3><p>O modelo oficial está em <a href="documentos.html#modelos-tcc">Documentos &gt; Modelos de TCC</a>.</p></div>
+          <div class="cartao"><span class="rotulo">Quem está no TCC II em 2026.2</span><h3>Bancas de 01 a 12/12</h3><p>A versão final precisava ser entregue até 27/11/2026.</p></div>
+        </div>
+      </section>
+
+      <!-- ============ PROPOSTA ============ -->
+      <section class="secao" id="proposta">
+        <h2>Proposta</h2>
+        <p class="sub">No início do TCC I, envie a proposta com o tema e o nome do professor orientador. A coordenação confirma a orientação em até 10 dias úteis.</p>
+        <div id="propostaAtual"></div>
+        <form class="formulario" id="formProposta" novalidate>
+          <div class="form-grade">
+            <div class="campo inteiro"><label for="pTema">Tema</label><input class="campo-texto" id="pTema" maxlength="160" placeholder="Ex.: Detecção de anomalias na telemetria do HZ-SAT 1 com aprendizado de máquina"></div>
+            <div class="campo"><label for="pOrientador">Professor orientador</label><select class="campo-texto" id="pOrientador"></select></div>
+            <div class="campo"><label for="pArea">Área</label>
+              <select class="campo-texto" id="pArea"><option>Inteligência artificial</option><option>Sistemas embarcados</option><option>Redes e segurança</option><option>Engenharia de software</option><option>Ciência de dados</option></select></div>
+            <div class="campo inteiro"><label for="pResumo">Resumo da proposta</label><textarea class="campo-texto" id="pResumo" maxlength="1500" placeholder="Problema, objetivo e como pretende fazer, em poucas linhas."></textarea></div>
+            <label class="marcar campo inteiro"><input type="checkbox" id="pAceite"> O professor aceitou me orientar.</label>
+          </div>
+          <div class="form-rodape"><button type="submit" class="btn btn-primario">Enviar proposta</button></div>
+          <div class="form-msg" id="msgProposta" hidden></div>
+        </form>
+      </section>
+    </div>
+  </div>
+</main>
+
+<div id="hz-rodape"></div>
+
+<script src="../js/config.js"></script>
+<script src="../js/caminhos.js"></script>
+<script src="../js/voyager.js"></script>
+<script>
+/* -------------------------------------------------------------
+   TCC: situação do aluno e envio da proposta (tema + orientador)
+   ------------------------------------------------------------- */
+(function () {
+  const a = HZP.aluno();
+  const esc = HZP.escapar;
+  const $ = id => document.getElementById(id);
+
+  $("quandoTcc").textContent = a.semestre < 7 ? "Começa em 2027.1" : "Em andamento";
+
+  const professores = [...new Set(HZP.DISCIPLINAS.map(d => d.professor))];
+  $("pOrientador").innerHTML = professores.map(p => `<option>${esc(p)}</option>`).join("");
+
+  // mostra a última proposta enviada, se houver
+  function desenharAtual() {
+    const ultima = HZP.requerimentos().find(r => r.tipo === "tcc-proposta");
+    $("propostaAtual").innerHTML = ultima ? `<div class="cartao" style="margin-bottom:16px">
+      <span class="rotulo">Proposta enviada · protocolo ${esc(ultima.protocolo)}</span>
+      <h3>${esc(ultima.tema)}</h3><p>Orientação: ${esc(ultima.orientador)}</p>
+      <span class="tag info" style="align-self:flex-start">${esc(ultima.prazo)}</span></div>` : "";
+  }
+
+  $("formProposta").addEventListener("submit", e => {
+    e.preventDefault();
+    const msg = $("msgProposta");
+    const tema = $("pTema").value.trim(), resumo = $("pResumo").value.trim(), orientador = $("pOrientador").value;
+    if (tema.length < 10) return HZP.mensagem(msg, "erro", "Descreva o tema em pelo menos uma frase.");
+    if (resumo.length < 30) return HZP.mensagem(msg, "erro", "Escreva um resumo um pouco maior: problema, objetivo e como pretende fazer.");
+    if (!$("pAceite").checked) return HZP.mensagem(msg, "erro", "Converse com o professor antes: a proposta precisa do aceite do orientador.");
+    const prazo = `Confirmação até ${HZP.br(HZP.somarDiasUteis(HZP.HOJE, 10))}`;
+    const r = HZP.criarRequerimento({ tipo: "tcc-proposta", titulo: "Proposta de TCC", tema, orientador, resumo: `${tema} · orientação: ${orientador}`, prazo });
+    e.target.reset();
+    HZP.mensagem(msg, "ok", `<strong>Proposta enviada.</strong> Protocolo ${r.protocolo}. A coordenação confirma a orientação em até 10 dias úteis.`);
+    desenharAtual();
+  });
+
+  desenharAtual();
+})();
+</script>
+</body>
+</html>

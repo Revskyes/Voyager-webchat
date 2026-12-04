@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Documentos · Portal do Aluno · Instituto Horizonte</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/portal.css">
+<link rel="stylesheet" href="../css/voyager.css">
+</head>
+<!-- =============================================================
+     PORTAL DO ALUNO · DOCUMENTOS
+     O menu lateral é montado pelo js/portal.js dentro de
+     <aside id="portal-menu">. Os dados do aluno fictício e as
+     funções usadas no script do fim da página vêm de HZP.
+     ============================================================= -->
+<body data-pagina="portal" data-raiz="../" data-portal="documentos" data-voy-contexto="portal">
+
+<div id="hz-topo"></div>
+<script src="../js/layout.js"></script>
+<script src="../js/portal.js"></script>
+
+<main id="conteudo" class="portal">
+  <div class="container portal-grade">
+    <aside id="portal-menu"></aside>
+    <div class="portal-conteudo">
+      <ol class="migalhas">
+        <li><a href="painel.html">Portal do Aluno</a></li>
+        <li><span aria-current="page">Documentos</span></li>
+      </ol>
+      <h1>Documentos</h1>
+      <p class="lead">Declarações, histórico, calendário acadêmico e modelos de TCC.</p>
+
+      <!-- ============ DECLARAÇÃO DE MATRÍCULA ============ -->
+      <section class="secao" id="declaracao-matricula">
+        <h2>Declaração de matrícula</h2>
+        <p class="sub">Gerada na hora, com código de autenticidade, por isso vale como documento oficial.</p>
+        <div class="cartao">
+          <h3>Declaração de matrícula · 2026.2</h3>
+          <p>Confirma que você está matriculado(a) no curso e no semestre atual.</p>
+          <div class="acoes"><button type="button" class="btn btn-primario btn-pequeno" id="gerarDeclaracao">Gerar declaração</button></div>
+        </div>
+      </section>
+
+      <!-- ============ HISTÓRICO ============ -->
+      <section class="secao" id="historico">
+        <h2>Histórico</h2>
+        <p class="sub">A versão simples sai na hora. A versão oficial assinada é pedida aqui mesmo e fica pronta em até 5 dias úteis.</p>
+        <div class="cartoes">
+          <div class="cartao">
+            <span class="rotulo">Na hora</span>
+            <h3>Histórico simples</h3>
+            <p>Todas as disciplinas cursadas, com notas, e as do semestre atual.</p>
+            <div class="acoes"><button type="button" class="btn btn-secundario btn-pequeno" id="gerarHistorico">Gerar histórico simples</button></div>
+          </div>
+          <div class="cartao">
+            <span class="rotulo">Até 5 dias úteis</span>
+            <h3>Histórico oficial assinado</h3>
+            <p id="prazoHistorico"></p>
+            <div class="acoes"><button type="button" class="btn btn-secundario btn-pequeno" id="pedirHistorico">Pedir versão oficial</button></div>
+          </div>
+        </div>
+        <div class="form-msg" id="msgHistorico" hidden></div>
+      </section>
+
+      <!-- ============ CALENDÁRIO ACADÊMICO ============ -->
+      <section class="secao" id="calendario-academico">
+        <h2>Calendário Acadêmico</h2>
+        <p class="sub">As datas do semestre (provas, rematrícula, recesso) estão na página do <a href="../calendario.html">calendário acadêmico</a>. Aqui ficam os prazos de requerimentos e os feriados.</p>
+        <div class="tabela-caixa">
+          <table class="tabela">
+            <thead><tr><th>Pedido</th><th>Prazo</th><th></th></tr></thead>
+            <tbody>
+              <tr><td><strong>Segunda chamada</strong></td><td>Até 3 dias úteis após a prova</td><td><a class="link" href="requerimentos.html?tipo=segunda-chamada#novo">Pedir</a></td></tr>
+              <tr><td><strong>Revisão de nota</strong></td><td>Até 5 dias úteis após a divulgação da nota</td><td><a class="link" href="requerimentos.html?tipo=revisao-nota#novo">Pedir</a></td></tr>
+              <tr><td><strong>Regime de Exercícios Domiciliares</strong></td><td>Até 5 dias úteis após o início do afastamento</td><td><a class="link" href="requerimentos.html?tipo=red#novo">Pedir</a></td></tr>
+              <tr><td><strong>Envio do TCE</strong></td><td>Pelo menos 10 dias antes de começar o estágio</td><td><a class="link" href="estagios.html">Enviar</a></td></tr>
+              <tr><td><strong>Proposta de TCC</strong></td><td>No início do TCC I · confirmação em até 10 dias úteis</td><td><a class="link" href="tcc.html#proposta">Enviar</a></td></tr>
+              <tr><td><strong>Certificados de horas complementares</strong></td><td>Análise em até 15 dias úteis</td><td><a class="link" href="atividades.html#enviar-certificado">Enviar</a></td></tr>
+              <tr><td><strong>Aproveitamento de disciplinas</strong></td><td>Análise em até 30 dias</td><td><a class="link" href="requerimentos.html?tipo=aproveitamento#novo">Pedir</a></td></tr>
+              <tr><td><strong>Transferência interna</strong></td><td>Durante a rematrícula (01/12/2026 a 31/01/2027)</td><td><a class="link" href="requerimentos.html?tipo=transferencia-interna#novo">Pedir</a></td></tr>
+              <tr><td><strong>Histórico oficial</strong></td><td>Pronto em até 5 dias úteis</td><td><a class="link" href="#historico">Pedir</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3 style="margin:24px 0 10px">Feriados nacionais no semestre 2026.2</h3>
+        <ul class="regras">
+          <li>07/09 · Independência do Brasil</li>
+          <li>12/10 · Nossa Senhora Aparecida</li>
+          <li>02/11 · Finados</li>
+          <li>15/11 · Proclamação da República</li>
+          <li>20/11 · Dia Nacional de Zumbi e da Consciência Negra</li>
+          <li>25/12 · Natal (durante o recesso)</li>
+        </ul>
+      </section>
+
+      <!-- ============ MODELOS DE TCC ============ -->
+      <section class="secao" id="modelos-tcc">
+        <h2>Modelos de TCC</h2>
+        <p class="sub">O TCC segue as normas da ABNT. Use o modelo oficial como base.</p>
+        <div class="cartoes">
+          <div class="cartao">
+            <span class="rotulo">ABNT</span>
+            <h3>Modelo oficial de TCC</h3>
+            <p>Estrutura do trabalho, da capa às referências.</p>
+            <div class="acoes"><button type="button" class="btn btn-secundario btn-pequeno" id="verModelo">Ver modelo</button></div>
+          </div>
+          <div class="cartao">
+            <span class="rotulo">TCC I</span>
+            <h3>Proposta de TCC</h3>
+            <p>Tema e orientador, enviados no início do TCC I.</p>
+            <div class="acoes"><a class="btn btn-secundario btn-pequeno" href="tcc.html#proposta">Ir para TCC &gt; Proposta</a></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<div id="hz-rodape"></div>
+
+<script src="../js/config.js"></script>
+<script src="../js/caminhos.js"></script>
+<script src="../js/voyager.js"></script>
+<script>
+/* -------------------------------------------------------------
+   DOCUMENTOS: declaração de matrícula, histórico (simples e
+   pedido do oficial) e o modelo de TCC
+   ------------------------------------------------------------- */
+(function () {
+  const a = HZP.aluno();
+  const esc = HZP.escapar;
+
+  // 1. declaração de matrícula
+  document.getElementById("gerarDeclaracao").addEventListener("click", () => {
+    HZP.abrirDocumento("Declaração de matrícula", `
+      <p>Declaramos, para os devidos fins, que <strong>${esc(a.nome)}</strong>, matrícula ${a.matricula},
+      está regularmente matriculado(a) no curso de graduação em <strong>${a.curso}</strong> (bacharelado),
+      turno ${a.turno}, no semestre letivo ${a.periodo}, cursando o ${a.semestre}º semestre.</p>
+      <p>O semestre ${a.periodo} termina em 19/12/2026.</p>`);
+  });
+
+  // 2. histórico simples (semestres anteriores com nota; o atual "em curso")
+  document.getElementById("gerarHistorico").addEventListener("click", () => {
+    const linhas = HZP.MATRIZ.slice(0, a.semestre).map((lista, i) => {
+      const n = i + 1;
+      return lista.map(nome => {
+        if (n < a.semestre) return `<tr><td>${n}º</td><td>${esc(nome)}</td><td>${HZP.nota(HZP.notaHistorica(nome))}</td><td>Aprovado</td></tr>`;
+        return `<tr><td>${n}º</td><td>${esc(nome)}</td><td>—</td><td>Em curso (${a.periodo})</td></tr>`;
+      }).join("");
+    }).join("");
+    HZP.abrirDocumento("Histórico escolar (versão simples)", `
+      <p><strong>${esc(a.nome)}</strong> · matrícula ${a.matricula} · ${a.curso} · ingresso em ${a.ingresso}</p>
+      <table><thead><tr><th>Semestre</th><th>Disciplina</th><th>Média</th><th>Situação</th></tr></thead><tbody>${linhas}</tbody></table>
+      <p>Versão simples, sem assinatura. A versão oficial assinada é pedida em Documentos &gt; Histórico.</p>`);
+  });
+
+  // 3. pedido do histórico oficial (vira requerimento)
+  const pronto = HZP.somarDiasUteis(HZP.HOJE, 5);
+  document.getElementById("prazoHistorico").textContent = `Pedindo hoje, fica pronto até ${HZP.br(pronto)}.`;
+  document.getElementById("pedirHistorico").addEventListener("click", () => {
+    const r = HZP.criarRequerimento({ tipo: "historico-oficial", titulo: "Histórico oficial assinado", resumo: "Versão oficial do histórico escolar", prazo: `Pronto até ${HZP.br(pronto)}` });
+    HZP.mensagem(document.getElementById("msgHistorico"), "ok",
+      `<strong>Pedido registrado.</strong> Protocolo ${r.protocolo}. O histórico oficial fica pronto até ${HZP.br(pronto)}. Acompanhe em <a href="requerimentos.html#meus">Meus requerimentos</a>.`);
+  });
+
+  // 4. modelo de TCC (estrutura ABNT)
+  document.getElementById("verModelo").addEventListener("click", () => {
+    HZP.abrirDocumento("Modelo de TCC · estrutura", `
+      <table>
+        <thead><tr><th>Parte</th><th>O que vai</th></tr></thead>
+        <tbody>
+          <tr><td>Capa</td><td>Instituição, curso, nome, título, cidade e ano</td></tr>
+          <tr><td>Folha de rosto</td><td>Título, natureza do trabalho e orientador</td></tr>
+          <tr><td>Resumo e abstract</td><td>Até 500 palavras, com palavras-chave</td></tr>
+          <tr><td>Sumário</td><td>Seções numeradas com página</td></tr>
+          <tr><td>Introdução</td><td>Problema, objetivos e justificativa</td></tr>
+          <tr><td>Referencial teórico</td><td>Trabalhos relacionados</td></tr>
+          <tr><td>Metodologia</td><td>Como o trabalho foi feito</td></tr>
+          <tr><td>Resultados e discussão</td><td>O que foi obtido</td></tr>
+          <tr><td>Conclusão</td><td>Respostas aos objetivos e trabalhos futuros</td></tr>
+          <tr><td>Referências</td><td>Lista no padrão ABNT</td></tr>
+        </tbody>
+      </table>
+      <p>Formatação: fonte Times New Roman ou Arial, tamanho 12, espaçamento 1,5 e margens de 3 cm (superior e esquerda) e 2 cm (inferior e direita).</p>`);
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atividades Complementares · Portal do Aluno · Instituto Horizonte</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/portal.css">
+<link rel="stylesheet" href="../css/voyager.css">
+</head>
+<!-- =============================================================
+     PORTAL DO ALUNO · ATIVIDADES COMPLEMENTARES
+     O menu lateral é montado pelo js/portal.js dentro de
+     <aside id="portal-menu">. Os dados do aluno fictício e as
+     funções usadas no script do fim da página vêm de HZP.
+     ============================================================= -->
+<body data-pagina="portal" data-raiz="../" data-portal="atividades" data-voy-contexto="estagio">
+
+<div id="hz-topo"></div>
+<script src="../js/layout.js"></script>
+<script src="../js/portal.js"></script>
+
+<main id="conteudo" class="portal">
+  <div class="container portal-grade">
+    <aside id="portal-menu"></aside>
+    <div class="portal-conteudo">
+      <ol class="migalhas">
+        <li><a href="painel.html">Portal do Aluno</a></li>
+        <li><span aria-current="page">Atividades Complementares</span></li>
+      </ol>
+      <h1>Atividades Complementares</h1>
+      <p class="lead">Atividades fora da sala de aula que fazem parte da formação, como cursos, palestras, eventos, monitoria, projetos de extensão e iniciação científica. Elas são obrigatórias para concluir o curso.</p>
+
+      <section class="secao">
+        <div class="cartoes" id="resumoHoras"></div>
+      </section>
+
+      <section class="secao">
+        <h2>Certificados</h2>
+        <div class="tabela-caixa">
+          <table class="tabela">
+            <thead><tr><th>Atividade</th><th>Tipo</th><th class="num">Horas</th><th>Enviado em</th><th>Situação</th></tr></thead>
+            <tbody id="linhasCertificados"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ============ ENVIAR CERTIFICADO ============ -->
+      <section class="secao" id="enviar-certificado">
+        <h2>Enviar certificado</h2>
+        <p class="sub">Anexe o certificado em PDF. A coordenação analisa em até 15 dias úteis, e as horas aprovadas aparecem no seu histórico.</p>
+        <form class="formulario" id="formCertificado" novalidate>
+          <div class="form-grade">
+            <div class="campo"><label for="cTipo">Tipo de atividade</label><select class="campo-texto" id="cTipo"></select></div>
+            <div class="campo"><label for="cTitulo">Nome da atividade</label><input class="campo-texto" id="cTitulo" maxlength="120" placeholder="Ex.: Curso de Astronomia Básica"></div>
+            <div class="campo"><label for="cHoras">Horas no certificado</label><input class="campo-texto" type="number" id="cHoras" min="1" max="400"></div>
+            <div class="campo"><label for="cArquivo">Certificado (PDF)</label><input class="campo-texto" type="file" id="cArquivo" accept=".pdf"></div>
+          </div>
+          <p class="nota" id="avisoLimite" style="margin-top:10px"></p>
+          <div class="form-rodape"><button type="submit" class="btn btn-primario">Enviar certificado</button></div>
+          <div class="form-msg" id="msgCertificado" hidden></div>
+        </form>
+      </section>
+
+      <!-- ============ REGULAMENTO ============ -->
+      <section class="secao" id="regulamento">
+        <h2>Regulamento</h2>
+        <p class="sub">Cada tipo de atividade tem um limite máximo de horas que podem contar.</p>
+        <div class="tabela-caixa">
+          <table class="tabela">
+            <thead><tr><th>Tipo</th><th>Exemplos</th><th class="num">Limite</th></tr></thead>
+            <tbody id="linhasRegulamento"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<div id="hz-rodape"></div>
+
+<script src="../js/config.js"></script>
+<script src="../js/caminhos.js"></script>
+<script src="../js/voyager.js"></script>
+<script>
+/* -------------------------------------------------------------
+   ATIVIDADES COMPLEMENTARES: resumo das horas, certificados,
+   envio (vira requerimento "certificado") e regulamento
+   ------------------------------------------------------------- */
+(function () {
+  const esc = HZP.escapar;
+  const $ = id => document.getElementById(id);
+  const limite = tipo => (HZP.REGULAMENTO_HORAS.find(r => r.tipo === tipo) || {}).limite || 0;
+
+  // horas de um tipo que já contam ou estão em análise
+  function usadasNoTipo(tipo) {
+    const h = HZP.horasComplementares();
+    return HZP.CERTIFICADOS_APROVADOS.filter(c => c.tipoAtividade === tipo).reduce((s, c) => s + c.horas, 0)
+         + h.enviados.filter(r => r.tipoAtividade === tipo).reduce((s, r) => s + Number(r.horas), 0);
+  }
+
+  function desenhar() {
+    const h = HZP.horasComplementares();
+    const pct = Math.min(100, Math.round(h.aprovadas / h.exigidas * 100));
+    $("resumoHoras").innerHTML = `
+      <div class="cartao"><span class="rotulo">Aprovadas</span><span class="grande">${h.aprovadas} h</span>
+        <div class="progresso" aria-hidden="true"><span style="width:${pct}%"></span></div><p class="nota">${pct}% das ${h.exigidas} h exigidas no seu curso</p></div>
+      <div class="cartao"><span class="rotulo">Em análise</span><span class="grande">${h.emAnalise} h</span><p class="nota">Até 15 dias úteis por certificado</p></div>
+      <div class="cartao"><span class="rotulo">Faltam</span><span class="grande">${h.faltam} h</span><p class="nota">Contando só as aprovadas</p></div>`;
+
+    const aprovados = HZP.CERTIFICADOS_APROVADOS.map(c => `<tr><td><strong>${esc(c.titulo)}</strong></td><td>${c.tipoAtividade}</td>
+      <td class="num">${c.horas}</td><td>${HZP.br(c.enviadoEm)}</td><td><span class="tag ok">Aprovado</span></td></tr>`);
+    const enviados = h.enviados.map(r => `<tr><td><strong>${esc(r.tituloAtividade)}</strong><span class="menor">Protocolo ${esc(r.protocolo)}</span></td>
+      <td>${esc(r.tipoAtividade)}</td><td class="num">${Number(r.horas)}</td><td>${HZP.br(HZP.iso(new Date(r.criadoEm)))}</td><td><span class="tag info">Em análise</span></td></tr>`);
+    $("linhasCertificados").innerHTML = enviados.concat(aprovados).join("");
+  }
+
+  // regulamento e opções do formulário
+  $("linhasRegulamento").innerHTML = HZP.REGULAMENTO_HORAS.map(r =>
+    `<tr><td><strong>${r.tipo}</strong></td><td>${r.exemplos}</td><td class="num">${r.limite} h</td></tr>`).join("");
+  $("cTipo").innerHTML = HZP.REGULAMENTO_HORAS.map(r => `<option>${r.tipo}</option>`).join("");
+
+  // aviso quando o certificado passaria do limite do tipo
+  function avisarLimite() {
+    const tipo = $("cTipo").value, horas = Number($("cHoras").value || 0);
+    const usadas = usadasNoTipo(tipo), max = limite(tipo);
+    const sobra = Math.max(0, max - usadas);
+    $("avisoLimite").textContent = horas > sobra
+      ? `Atenção: em ${tipo} o limite é de ${max} h e você já tem ${usadas} h. Só ${sobra} h deste certificado poderão contar.`
+      : `Em ${tipo}: ${usadas} de ${max} h usadas.`;
+  }
+  $("cTipo").addEventListener("change", avisarLimite);
+  $("cHoras").addEventListener("input", avisarLimite);
+
+  $("formCertificado").addEventListener("submit", e => {
+    e.preventDefault();
+    const msg = $("msgCertificado");
+    const tipo = $("cTipo").value, titulo = $("cTitulo").value.trim(), horas = Number($("cHoras").value), arquivo = HZP.nomeArquivo($("cArquivo"));
+    if (!titulo) return HZP.mensagem(msg, "erro", "Informe o nome da atividade.");
+    if (!(horas > 0)) return HZP.mensagem(msg, "erro", "Informe as horas que estão no certificado.");
+    if (!arquivo) return HZP.mensagem(msg, "erro", "Anexe o certificado.");
+    if (!/\.pdf$/i.test(arquivo)) return HZP.mensagem(msg, "erro", "O certificado precisa estar em PDF.");
+    const r = HZP.criarRequerimento({
+      tipo: "certificado", titulo: "Certificado de horas complementares", tituloAtividade: titulo, tipoAtividade: tipo, horas,
+      resumo: `${titulo} · ${tipo} · ${horas} h · anexo: ${arquivo}`, prazo: "Análise em até 15 dias úteis"
+    });
+    e.target.reset();
+    avisarLimite();
+    HZP.mensagem(msg, "ok", `<strong>Certificado enviado.</strong> Protocolo ${r.protocolo}. A coordenação analisa em até 15 dias úteis.`);
+    desenhar();
+  });
+
+  desenhar();
+  avisarLimite();
+})();
+</script>
+</body>
+</html>

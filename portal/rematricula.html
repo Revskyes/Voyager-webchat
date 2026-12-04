@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rematrícula · Portal do Aluno · Instituto Horizonte</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/portal.css">
+<link rel="stylesheet" href="../css/voyager.css">
+</head>
+<!-- =============================================================
+     PORTAL DO ALUNO · REMATRÍCULA
+     O menu lateral é montado pelo js/portal.js dentro de
+     <aside id="portal-menu">. Os dados do aluno fictício e as
+     funções usadas no script do fim da página vêm de HZP.
+     ============================================================= -->
+<body data-pagina="portal" data-raiz="../" data-portal="rematricula" data-voy-contexto="portal">
+
+<div id="hz-topo"></div>
+<script src="../js/layout.js"></script>
+<script src="../js/portal.js"></script>
+
+<main id="conteudo" class="portal">
+  <div class="container portal-grade">
+    <aside id="portal-menu"></aside>
+    <div class="portal-conteudo">
+      <ol class="migalhas">
+        <li><a href="painel.html">Portal do Aluno</a></li>
+        <li><span aria-current="page">Rematrícula</span></li>
+      </ol>
+      <h1>Rematrícula 2027.1</h1>
+      <p class="lead">De 1 de dezembro de 2026 a 31 de janeiro de 2027. A rematrícula é confirmada quando o pagamento da primeira mensalidade é reconhecido.</p>
+
+      <section class="secao">
+        <div id="avisoRematricula"></div>
+        <ol class="passos" id="passos"></ol>
+      </section>
+    </div>
+  </div>
+</main>
+
+<div id="hz-rodape"></div>
+
+<script src="../js/config.js"></script>
+<script src="../js/caminhos.js"></script>
+<script src="../js/voyager.js"></script>
+<script>
+/* -------------------------------------------------------------
+   REMATRÍCULA: quatro passos da base de conhecimento
+   1) conferir disciplinas  2) aceitar o contrato
+   3) pagar a primeira mensalidade  4) confirmação
+   O progresso fica em hz_portal_rematricula.
+   ------------------------------------------------------------- */
+(function () {
+  const a = HZP.aluno();
+  const esc = HZP.escapar;
+  const $ = id => document.getElementById(id);
+  const ABRE = "2026-12-01", FECHA = "2027-01-31";
+  const VALOR_INICIAL = HZP.valorEm("2027-01-10", "2027-01-10");   // com o desconto de pontualidade
+
+  const estado = () => HZP.ler("rematricula", {});
+  const salvar = e => HZP.gravar("rematricula", e);
+
+  function desenhar() {
+    const e = estado();
+    const aviso = $("avisoRematricula");
+    aviso.innerHTML = "";
+
+    // fora do período
+    if (HZP.HOJE < ABRE || HZP.HOJE > FECHA) {
+      aviso.innerHTML = `<div class="form-msg erro">${HZP.HOJE < ABRE
+        ? `A rematrícula abre em ${HZP.br(ABRE)}.`
+        : `O prazo terminou em ${HZP.br(FECHA)}. A rematrícula fora do prazo depende de vagas nas turmas: procure a Central de Atendimento o quanto antes.`}</div>`;
+      $("passos").innerHTML = "";
+      return;
+    }
+    // mensalidades em dia é pré-requisito
+    if (!HZP.emDia() && !e.pagamento) {
+      aviso.innerHTML = `<div class="form-msg erro"><strong>Há mensalidade vencida.</strong> Para fazer a rematrícula, as mensalidades precisam estar em dia.
+        Regularize em <a href="financeiro.html#boletos">Financeiro &gt; Boletos</a> ou peça uma <a href="financeiro.html#negociacao">Negociação</a> antes de 31/01.</div>`;
+      $("passos").innerHTML = "";
+      return;
+    }
+
+    const p1 = !!e.disciplinas, p2 = !!e.contrato, p3 = !!e.pagamento;
+    const classe = (feito, liberado) => feito ? "passo feito" : liberado ? "passo atual" : "passo bloqueado";
+
+    $("passos").innerHTML = `
+      <li class="${classe(p1, true)}">
+        <h3>Confira as disciplinas do próximo semestre</h3>
+        <p>${a.curso} · 7º semestre · turno ${a.turno}</p>
+        <div class="corpo-passo">
+          <ul class="regras">${HZP.MATRIZ[a.semestre].map(n => `<li>${esc(n)}</li>`).join("")}</ul>
+          <p class="nota">Quer trocar de curso ou de turno? Peça <a href="requerimentos.html?tipo=transferencia-interna#novo">transferência interna</a> durante a rematrícula.</p>
+          ${p1 ? "" : `<button type="button" class="btn btn-primario btn-pequeno" data-passo="disciplinas" style="margin-top:10px">Confirmar disciplinas</button>`}
+        </div>
+      </li>
+      <li class="${classe(p2, p1)}">
+        <h3>Aceite o contrato</h3>
+        <div class="corpo-passo">
+          <ul class="regras">
+            <li>Prestação de serviços educacionais no semestre 2027.1.</li>
+            <li>Mensalidade de ${HZP.dinheiro(HZP.VALOR)}, com vencimento todo dia 10 e 5% de desconto pagando até o vencimento.</li>
+            <li>Depois do vencimento: multa de 2% e juros de 1% ao mês, proporcionais aos dias de atraso.</li>
+            <li>Em caso de trancamento, as mensalidades vencidas até o pedido continuam devidas.</li>
+          </ul>
+          ${p2 ? "" : `<label class="marcar"><input type="checkbox" id="aceite" ${p1 ? "" : "disabled"}> Li e aceito o contrato de 2027.1.</label>
+            <button type="button" class="btn btn-primario btn-pequeno" data-passo="contrato" style="margin-top:10px" ${p1 ? "" : "disabled"}>Aceitar contrato</button>`}
+        </div>
+      </li>
+      <li class="${classe(p3, p1 && p2)}">
+        <h3>Pague a primeira mensalidade</h3>
+        <p>${HZP.dinheiro(VALOR_INICIAL)} (com o desconto de pontualidade).</p>
+        <div class="corpo-passo">
+          ${p3 ? `<p>Pago em ${HZP.br(e.pagamento.em)} por ${esc(e.pagamento.forma)}.</p>` : `
+            <div class="botoes">
+              <button type="button" class="btn btn-secundario btn-pequeno" data-passo="boleto" ${p1 && p2 ? "" : "disabled"}>Gerar boleto</button>
+              <button type="button" class="btn btn-primario btn-pequeno" data-passo="pix" ${p1 && p2 ? "" : "disabled"}>Pagar com Pix (simulado)</button>
+              <button type="button" class="btn btn-primario btn-pequeno" data-passo="cartao" ${p1 && p2 ? "" : "disabled"}>Pagar com cartão (simulado)</button>
+            </div>
+            ${e.boletoGerado ? `<p class="nota" style="margin-top:10px">Boleto gerado. O pagamento por boleto leva até 3 dias úteis para ser reconhecido; Pix e cartão são reconhecidos na hora.</p>` : ""}`}
+        </div>
+      </li>
+      <li class="${classe(p3, false)}">
+        <h3>Rematrícula confirmada</h3>
+        <div class="corpo-passo">
+          ${p3 ? `<p>Pronto! Você está rematriculado(a) em 2027.1. As aulas começam em 08/02/2027.</p>
+            <button type="button" class="btn btn-secundario btn-pequeno" data-passo="comprovante" style="margin-top:10px">Comprovante de rematrícula</button>`
+               : `<p>Acontece assim que o pagamento é reconhecido.</p>`}
+        </div>
+      </li>`;
+  }
+
+  // um único "ouvinte" para todos os botões dos passos
+  $("passos").addEventListener("click", ev => {
+    const b = ev.target.closest("[data-passo]");
+    if (!b || b.disabled) return;
+    const e = estado();
+    switch (b.dataset.passo) {
+      case "disciplinas":
+        e.disciplinas = true; break;
+      case "contrato":
+        if (!$("aceite").checked) { HZP.avisar("Marque que leu e aceita o contrato."); return; }
+        e.contrato = true; break;
+      case "boleto":
+        e.boletoGerado = true;
+        HZP.abrirDocumento("Boleto · Primeira mensalidade de 2027.1", `
+          <table>
+            <tr><th>Aluno</th><td>${esc(a.nome)} · matrícula ${a.matricula}</td></tr>
+            <tr><th>Referência</th><td>Rematrícula 2027.1 · primeira mensalidade</td></tr>
+            <tr><th>Valor</th><td><strong>${HZP.dinheiro(VALOR_INICIAL)}</strong> (com 5% de desconto de pontualidade)</td></tr>
+          </table>
+          <p><strong>Linha digitável (fictícia)</strong></p><p class="doc-linha">00000.00000 00000.000000 00000.000000 0 00000000000000</p>`);
+        break;
+      case "pix":
+      case "cartao":
+        e.pagamento = { forma: b.dataset.passo === "pix" ? "Pix" : "Cartão", em: HZP.HOJE };
+        HZP.avisar("Pagamento simulado reconhecido. Rematrícula confirmada!");
+        break;
+      case "comprovante":
+        HZP.abrirDocumento("Comprovante de rematrícula · 2027.1", `
+          <p>Confirmamos a rematrícula de <strong>${esc(a.nome)}</strong>, matrícula ${a.matricula}, no curso de ${a.curso},
+          turno ${a.turno}, para o semestre letivo 2027.1 (7º semestre).</p>
+          <p>Pagamento da primeira mensalidade reconhecido em ${HZP.br(e.pagamento.em)}. Início das aulas: 08/02/2027.</p>`);
+        return;
+    }
+    salvar(e);
+    desenhar();
+  });
+
+  desenhar();
+})();
+</script>
+</body>
+</html>

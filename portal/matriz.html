@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minha matriz · Portal do Aluno · Instituto Horizonte</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/portal.css">
+<link rel="stylesheet" href="../css/voyager.css">
+</head>
+<!-- =============================================================
+     PORTAL DO ALUNO · MINHA MATRIZ
+     O menu lateral é montado pelo js/portal.js dentro de
+     <aside id="portal-menu">. Os dados do aluno fictício e as
+     funções usadas no script do fim da página vêm de HZP.
+     ============================================================= -->
+<body data-pagina="portal" data-raiz="../" data-portal="matriz" data-voy-contexto="academico">
+
+<div id="hz-topo"></div>
+<script src="../js/layout.js"></script>
+<script src="../js/portal.js"></script>
+
+<main id="conteudo" class="portal">
+  <div class="container portal-grade">
+    <aside id="portal-menu"></aside>
+    <div class="portal-conteudo">
+      <ol class="migalhas">
+        <li><a href="painel.html">Portal do Aluno</a></li>
+        <li><span aria-current="page">Minha matriz</span></li>
+      </ol>
+      <h1>Minha matriz</h1>
+      <p class="lead">Matriz do curso de Ciência da Computação: 8 semestres, com o estágio obrigatório, o TCC e as horas complementares.</p>
+
+      <section class="secao">
+        <div class="cartoes">
+          <a class="cartao" href="estagios.html"><span class="rotulo">Estágio obrigatório</span><h3>A partir do 5º semestre</h3><p id="situacaoEstagio"></p></a>
+          <a class="cartao" href="tcc.html"><span class="rotulo">TCC</span><h3>TCC I no 7º e TCC II no 8º</h3><p>Nos últimos semestres do curso.</p></a>
+          <a class="cartao" href="atividades.html"><span class="rotulo">Horas complementares</span><h3 id="horasExigidas"></h3><p>Obrigatórias para concluir o curso.</p></a>
+        </div>
+      </section>
+
+      <section class="secao">
+        <h2>Disciplinas por semestre</h2>
+        <div class="cartoes" id="semestres"></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<div id="hz-rodape"></div>
+
+<script src="../js/config.js"></script>
+<script src="../js/caminhos.js"></script>
+<script src="../js/voyager.js"></script>
+<script>
+/* -------------------------------------------------------------
+   MINHA MATRIZ: semestres cursados, em curso e a cursar
+   ------------------------------------------------------------- */
+(function () {
+  const a = HZP.aluno();
+  const esc = HZP.escapar;
+
+  document.getElementById("situacaoEstagio").textContent = a.semestre >= HZP.ESTAGIO_A_PARTIR
+    ? `Você está no ${a.semestre}º semestre, então já pode fazer.`
+    : `Libera no ${HZP.ESTAGIO_A_PARTIR}º semestre.`;
+  document.getElementById("horasExigidas").textContent = `${HZP.HORAS_EXIGIDAS} horas`;
+
+  document.getElementById("semestres").innerHTML = HZP.MATRIZ.map((lista, i) => {
+    const n = i + 1;
+    const situacao = n < a.semestre ? ["Cursado", "ok"] : n === a.semestre ? ["Em curso · " + a.periodo, "info"] : ["A cursar", ""];
+    return `<div class="cartao">
+      <span class="rotulo">${n}º semestre</span>
+      <span class="tag ${situacao[1]}" style="align-self:flex-start">${situacao[0]}</span>
+      <ul class="regras" style="margin-top:8px">${lista.map(d => `<li>${esc(d)}</li>`).join("")}</ul>
+      ${n === HZP.ESTAGIO_A_PARTIR ? `<p class="nota">A partir daqui: estágio obrigatório</p>` : ""}
+    </div>`;
+  }).join("");
+})();
+</script>
+</body>
+</html>

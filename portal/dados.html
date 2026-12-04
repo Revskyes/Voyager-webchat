@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meus dados · Portal do Aluno · Instituto Horizonte</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/portal.css">
+<link rel="stylesheet" href="../css/voyager.css">
+</head>
+<!-- =============================================================
+     PORTAL DO ALUNO · MEUS DADOS
+     O menu lateral é montado pelo js/portal.js dentro de
+     <aside id="portal-menu">. Os dados do aluno fictício e as
+     funções usadas no script do fim da página vêm de HZP.
+     ============================================================= -->
+<body data-pagina="portal" data-raiz="../" data-portal="dados" data-voy-contexto="portal">
+
+<div id="hz-topo"></div>
+<script src="../js/layout.js"></script>
+<script src="../js/portal.js"></script>
+
+<main id="conteudo" class="portal">
+  <div class="container portal-grade">
+    <aside id="portal-menu"></aside>
+    <div class="portal-conteudo">
+      <ol class="migalhas">
+        <li><a href="painel.html">Portal do Aluno</a></li>
+        <li><span aria-current="page">Meus dados</span></li>
+      </ol>
+      <h1>Meus dados</h1>
+      <p class="lead">Atualize endereço, telefone e e-mail. Para mudança de nome ou inclusão de nome social, faça um <a href="requerimentos.html?tipo=nome-social#novo">requerimento</a>.</p>
+
+      <section class="secao">
+        <form class="formulario" id="formDados" novalidate>
+          <div class="form-grade">
+            <div class="campo"><label for="dNome">Nome</label><input class="campo-texto" id="dNome" readonly></div>
+            <div class="campo"><label for="dMatricula">Matrícula</label><input class="campo-texto" id="dMatricula" readonly></div>
+            <div class="campo"><label for="dEmail">E-mail</label><input class="campo-texto" type="email" id="dEmail" maxlength="120" autocomplete="off"></div>
+            <div class="campo"><label for="dTelefone">Telefone</label><input class="campo-texto" type="tel" id="dTelefone" maxlength="20" placeholder="(84) 90000-0000" autocomplete="off"></div>
+            <div class="campo inteiro"><label for="dEndereco">Endereço</label><input class="campo-texto" id="dEndereco" maxlength="160" autocomplete="off"></div>
+            <div class="campo"><label for="dBairro">Bairro</label><input class="campo-texto" id="dBairro" maxlength="80" autocomplete="off"></div>
+            <div class="campo"><label for="dCidade">Cidade</label><input class="campo-texto" id="dCidade" maxlength="80" autocomplete="off"></div>
+            <div class="campo"><label for="dUf">UF</label><input class="campo-texto" id="dUf" maxlength="2" autocomplete="off"></div>
+            <div class="campo"><label for="dCep">CEP</label><input class="campo-texto" id="dCep" maxlength="9" placeholder="00000-000" autocomplete="off"></div>
+          </div>
+          <div class="form-rodape">
+            <button type="submit" class="btn btn-primario">Salvar alterações</button>
+            <span class="nota">Na demonstração, os dados ficam só neste navegador.</span>
+          </div>
+          <div class="form-msg" id="msgDados" hidden></div>
+        </form>
+      </section>
+
+      <section class="secao">
+        <h2>Demonstração</h2>
+        <div class="cartao">
+          <p>Quer começar de novo? Isto apaga deste navegador os requerimentos, os pagamentos simulados, a rematrícula e os dados alterados.</p>
+          <div class="acoes"><button type="button" class="btn btn-secundario btn-pequeno" id="reiniciar">Reiniciar demonstração</button></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<div id="hz-rodape"></div>
+
+<script src="../js/config.js"></script>
+<script src="../js/caminhos.js"></script>
+<script src="../js/voyager.js"></script>
+<script>
+/* -------------------------------------------------------------
+   MEUS DADOS: formulário preenchido com os dados atuais; só os
+   campos de contato e endereço podem mudar
+   ------------------------------------------------------------- */
+(function () {
+  const $ = id => document.getElementById(id);
+  const CAMPOS = { dEmail: "email", dTelefone: "telefone", dEndereco: "endereco", dBairro: "bairro", dCidade: "cidade", dUf: "uf", dCep: "cep" };
+
+  function preencher() {
+    const a = HZP.aluno();
+    $("dNome").value = a.nome;
+    $("dMatricula").value = a.matricula;
+    Object.entries(CAMPOS).forEach(([id, chave]) => { $(id).value = a[chave] || ""; });
+  }
+
+  $("formDados").addEventListener("submit", e => {
+    e.preventDefault();
+    const msg = $("msgDados");
+    const novos = {};
+    Object.entries(CAMPOS).forEach(([id, chave]) => { novos[chave] = $(id).value.trim(); });
+    novos.uf = novos.uf.toUpperCase();
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(novos.email)) return HZP.mensagem(msg, "erro", "Confira o e-mail.");
+    if (novos.telefone.replace(/\D/g, "").length < 10) return HZP.mensagem(msg, "erro", "Confira o telefone, com DDD.");
+    if (!/^\d{5}-?\d{3}$/.test(novos.cep)) return HZP.mensagem(msg, "erro", "O CEP tem 8 números, como 59000-000.");
+    if (!/^[A-Z]{2}$/.test(novos.uf)) return HZP.mensagem(msg, "erro", "A UF tem duas letras, como RN.");
+    if (!novos.endereco || !novos.cidade) return HZP.mensagem(msg, "erro", "Preencha o endereço e a cidade.");
+
+    HZP.gravarDados(novos);
+    preencher();
+    HZP.mensagem(msg, "ok", "<strong>Dados atualizados.</strong>");
+  });
+
+  $("reiniciar").addEventListener("click", () => {
+    if (window.confirm("Reiniciar a demonstração? Requerimentos, pagamentos simulados e dados alterados serão apagados deste navegador.")) HZP.reiniciar();
+  });
+
+  preencher();
+})();
+</script>
+</body>
+</html>

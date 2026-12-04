@@ -169,7 +169,12 @@
         item.append(criar("summary", null, l.pergunta));
         const corpo = criar("div", "resposta");
         if (comControles && categoriaAtual === "todas") corpo.append(criar("span", "cat", CATEGORIAS[l.categoria] || l.categoria), document.createElement("br"));
-        corpo.append(document.createTextNode(l.resposta));
+        // caminhos "Portal do Aluno > ..." viram links (js/caminhos.js)
+        const pedacos = window.HZ_CAMINHOS ? window.HZ_CAMINHOS.partes(l.resposta) : [l.resposta];
+        pedacos.forEach(p => {
+          if (typeof p === "string") corpo.append(document.createTextNode(p));
+          else { const a = criar("a", null, p.texto); a.href = p.href; corpo.append(a); }
+        });
         item.append(corpo);
         lista.append(item);
       });

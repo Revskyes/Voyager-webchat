@@ -1,0 +1,178 @@
+/* =============================================================
+   ESTILOS DO PORTAL DO ALUNO
+   Usado só pelas páginas dentro de portal/. A cor do portal é a
+   da Terra (azul); o verde neon continua só para ações.
+   ============================================================= */
+
+/* -------------------------------------------------------------
+   1. ESTRUTURA: menu lateral + conteúdo
+   ------------------------------------------------------------- */
+.portal { padding: 36px 0 90px; }
+.portal-grade { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 36px; align-items: start; }
+.portal-lateral { position: sticky; top: 96px; display: grid; gap: 14px; }
+
+.aluno-cartao { background: var(--card); border: 1px solid var(--borda); border-radius: 16px; padding: 16px; display: flex; gap: 12px; align-items: center; }
+.aluno-avatar { width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0; display: grid; place-items: center; font-weight: 700; color: var(--espaco); background: var(--terra); }
+.aluno-cartao strong { display: block; color: var(--titulo); font-size: 0.95rem; line-height: 1.25; }
+.aluno-cartao .linha-aluno { display: block; font-size: 0.8rem; color: var(--apagado); line-height: 1.35; }
+.selo-demo { display: inline-block; margin-top: 4px; font-size: 0.68rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--sol); border: 1px solid color-mix(in srgb, var(--sol) 40%, transparent); border-radius: 999px; padding: 1px 8px; }
+
+.portal-nav { list-style: none; background: var(--card); border: 1px solid var(--borda); border-radius: 16px; padding: 8px; }
+.portal-nav a { display: block; padding: 8px 12px; border-radius: 10px; color: var(--texto); font-size: 0.94rem; text-decoration: none; }
+.portal-nav a:hover { background: var(--card-2); color: var(--titulo); }
+.portal-nav a[aria-current="page"] { background: color-mix(in srgb, var(--terra) 14%, transparent); color: var(--titulo); box-shadow: inset 3px 0 0 var(--terra); }
+.portal-nav .filhos { list-style: none; margin: 2px 0 6px; }
+.portal-nav .filhos a { padding: 5px 12px 5px 26px; font-size: 0.86rem; color: var(--apagado); }
+.portal-nav .filhos a:hover { color: var(--titulo); }
+.portal-sair { display: flex; gap: 8px; }
+.portal-sair button { flex: 1; background: transparent; border: 1px solid var(--borda); color: var(--texto); border-radius: 10px; padding: 9px; font: inherit; font-size: 0.86rem; cursor: pointer; }
+.portal-sair button:hover { border-color: var(--marte); color: var(--marte); }
+.portal-nav-botao { display: none; width: 100%; background: var(--card); border: 1px solid var(--borda); color: var(--titulo); border-radius: 12px; padding: 12px 14px; font: inherit; font-weight: 600; text-align: left; cursor: pointer; }
+.portal-nav-botao::after { content: "▾"; float: right; color: var(--apagado); }
+
+/* -------------------------------------------------------------
+   2. CONTEÚDO
+   ------------------------------------------------------------- */
+.portal-conteudo .migalhas { margin-bottom: 14px; }
+.portal-conteudo > h1 { font-size: clamp(1.7rem, 3vw, 2.2rem); margin-bottom: 8px; }
+.portal-conteudo > .lead { max-width: 720px; margin-bottom: 10px; }
+.secao { margin-top: 40px; scroll-margin-top: 96px; }
+.secao > h2 { font-size: 1.35rem; margin-bottom: 6px; }
+.secao > .sub { margin-bottom: 18px; max-width: 720px; }
+.cartoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+.cartao { background: var(--card); border: 1px solid var(--borda); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 6px; }
+.cartao h3 { font-size: 1.02rem; }
+.cartao .rotulo { font-size: 0.75rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--apagado); }
+.cartao .grande { font-size: 1.7rem; font-weight: 700; color: var(--titulo); line-height: 1.15; }
+.cartao .acoes { margin-top: auto; padding-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; }
+a.cartao:hover { border-color: var(--terra); }
+.cartao > .tag { align-self: flex-start; }
+.atalhos { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; }
+.atalhos a { background: var(--card); border: 1px solid var(--borda); border-radius: 12px; padding: 14px; color: var(--titulo); font-weight: 600; font-size: 0.93rem; }
+.atalhos a:hover { border-color: var(--terra); }
+.atalhos a span { display: block; font-weight: 400; font-size: 0.82rem; color: var(--apagado); margin-top: 2px; }
+
+/* etiquetas de situação */
+.tag { display: inline-block; font-size: 0.75rem; font-weight: 700; border-radius: 999px; padding: 2px 10px; border: 1px solid var(--borda); color: var(--apagado); white-space: nowrap; }
+.tag.ok { color: var(--verde); border-color: color-mix(in srgb, var(--verde) 45%, transparent); }
+.tag.atencao { color: var(--sol); border-color: color-mix(in srgb, var(--sol) 45%, transparent); }
+.tag.ruim { color: var(--marte); border-color: color-mix(in srgb, var(--marte) 45%, transparent); }
+.tag.info { color: var(--terra); border-color: color-mix(in srgb, var(--terra) 45%, transparent); }
+
+/* barra de progresso */
+.progresso { height: 10px; border-radius: 999px; background: var(--espaco); border: 1px solid var(--borda); overflow: hidden; margin: 8px 0 4px; }
+.progresso span { display: block; height: 100%; background: linear-gradient(90deg, var(--terra), var(--urano)); }
+.progresso span.alerta { background: linear-gradient(90deg, var(--sol), var(--marte)); }
+
+/* -------------------------------------------------------------
+   3. TABELAS
+   ------------------------------------------------------------- */
+.tabela-caixa { background: var(--card); border: 1px solid var(--borda); border-radius: 16px; overflow-x: auto; }
+.tabela { width: 100%; border-collapse: collapse; font-size: 0.93rem; min-width: 640px; }
+.tabela th, .tabela td { padding: 12px 14px; border-bottom: 1px solid var(--borda); text-align: left; vertical-align: middle; }
+.tabela th { color: var(--apagado); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; background: var(--espaco-2); }
+.tabela tr:last-child td { border-bottom: none; }
+.tabela td strong { color: var(--titulo); font-weight: 600; }
+.tabela .num { text-align: center; }
+.tabela .menor { display: block; font-size: 0.8rem; color: var(--apagado); }
+
+/* -------------------------------------------------------------
+   4. FORMULÁRIOS
+   ------------------------------------------------------------- */
+.formulario { background: var(--card); border: 1px solid var(--borda); border-radius: 16px; padding: 22px; }
+.form-grade { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; }
+.campo { display: flex; flex-direction: column; gap: 6px; }
+.campo.inteiro { grid-column: 1 / -1; }
+.campo > label, .campo > .rotulo-campo { font-size: 0.88rem; color: var(--titulo); font-weight: 600; }
+.campo .ajuda { font-size: 0.82rem; color: var(--apagado); }
+select.campo-texto { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--apagado) 50%), linear-gradient(135deg, var(--apagado) 50%, transparent 50%); background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 34px; }
+textarea.campo-texto { resize: vertical; min-height: 90px; }
+input[type="file"].campo-texto { padding: 8px; font-size: 0.88rem; }
+input[type="date"].campo-texto { color-scheme: dark; }
+.campo-texto:disabled, .campo-texto[readonly] { color: var(--apagado); background: var(--espaco-2); }
+.marcar { display: flex; gap: 10px; align-items: flex-start; font-size: 0.92rem; }
+.marcar input { margin-top: 4px; accent-color: var(--neon); width: 16px; height: 16px; flex-shrink: 0; }
+.form-rodape { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 18px; }
+.form-msg { margin-top: 14px; padding: 12px 14px; border-radius: 12px; font-size: 0.93rem; border: 1px solid var(--borda); }
+.form-msg.ok { border-color: color-mix(in srgb, var(--verde) 50%, transparent); background: color-mix(in srgb, var(--verde) 8%, transparent); }
+.form-msg.erro { border-color: color-mix(in srgb, var(--marte) 50%, transparent); background: color-mix(in srgb, var(--marte) 8%, transparent); color: #FFD0C4; }
+.form-msg strong { color: var(--titulo); }
+.regras { list-style: none; display: grid; gap: 8px; margin: 4px 0 16px; }
+.regras li { padding-left: 22px; position: relative; font-size: 0.93rem; }
+.regras li::before { content: ""; position: absolute; left: 4px; top: 10px; width: 7px; height: 7px; border-radius: 50%; background: var(--terra); }
+
+/* -------------------------------------------------------------
+   5. PASSOS (rematrícula)
+   ------------------------------------------------------------- */
+.passos { list-style: none; display: grid; gap: 12px; counter-reset: passo; }
+.passo { counter-increment: passo; background: var(--card); border: 1px solid var(--borda); border-radius: 16px; padding: 18px 18px 18px 62px; position: relative; }
+.passo::before { content: counter(passo); position: absolute; left: 18px; top: 18px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; border: 1px solid var(--borda); color: var(--apagado); }
+.passo.feito::before { content: "✓"; border-color: var(--verde); color: var(--verde); }
+.passo.atual { border-color: color-mix(in srgb, var(--terra) 55%, transparent); }
+.passo.atual::before { border-color: var(--terra); color: var(--terra); }
+.passo.bloqueado { opacity: 0.55; }
+.passo h3 { font-size: 1.02rem; margin-bottom: 4px; }
+.passo .corpo-passo { margin-top: 10px; }
+
+/* -------------------------------------------------------------
+   6. JANELA DE DOCUMENTO (boleto, declarações, histórico)
+   Papel branco com a marca d'água "documento fictício".
+   ------------------------------------------------------------- */
+.doc-fundo { position: fixed; inset: 0; z-index: 2000; background: rgba(2, 4, 8, 0.78); backdrop-filter: blur(4px); display: flex; align-items: flex-start; justify-content: center; padding: 30px 16px; overflow-y: auto; }
+.doc-janela { width: min(780px, 100%); }
+.doc-acoes { display: flex; justify-content: flex-end; gap: 10px; margin-bottom: 12px; }
+.doc-papel { position: relative; overflow: hidden; background: #FBFBF8; color: #23272E; border-radius: 6px; padding: 44px 48px; font-family: Georgia, "Times New Roman", serif; line-height: 1.55; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5); }
+.doc-papel::before { content: "DOCUMENTO FICTÍCIO · SEM VALIDADE"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-28deg); font-family: "Segoe UI", system-ui, sans-serif; font-weight: 800; font-size: 2.4rem; letter-spacing: 2px; color: rgba(200, 40, 40, 0.10); white-space: nowrap; pointer-events: none; }
+.doc-cabeca { display: flex; justify-content: space-between; align-items: center; gap: 16px; border-bottom: 2px solid #23272E; padding-bottom: 14px; margin-bottom: 22px; font-family: "Segoe UI", system-ui, sans-serif; }
+.doc-cabeca .doc-marca { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; }
+.doc-cabeca svg { width: 34px; height: 34px; }
+.doc-cabeca small { display: block; font-weight: 400; font-size: 0.75rem; color: #6A717C; }
+.doc-papel h2 { color: #111; font-size: 1.35rem; text-align: center; margin-bottom: 18px; font-family: "Segoe UI", system-ui, sans-serif; }
+.doc-papel p { margin-bottom: 12px; }
+.doc-papel table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin: 10px 0 16px; font-family: "Segoe UI", system-ui, sans-serif; }
+.doc-papel th, .doc-papel td { border: 1px solid #C9CDD3; padding: 6px 8px; text-align: left; }
+.doc-papel th { background: #EEF0F2; }
+.doc-papel .doc-linha { font-family: "Consolas", "Courier New", monospace; background: #EEF0F2; padding: 10px; border-radius: 4px; word-break: break-all; font-size: 0.9rem; }
+.doc-papel .doc-rodape { margin-top: 26px; padding-top: 12px; border-top: 1px solid #C9CDD3; font-size: 0.78rem; color: #6A717C; font-family: "Segoe UI", system-ui, sans-serif; }
+
+/* -------------------------------------------------------------
+   7. AVISO FLUTUANTE (toast)
+   ------------------------------------------------------------- */
+.toast { position: fixed; left: 24px; bottom: 24px; z-index: 1500; max-width: 380px; background: #0C1520; border: 1px solid var(--terra); color: var(--titulo); padding: 12px 16px; border-radius: 12px; font-size: 0.93rem; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); opacity: 0; transform: translateY(10px); transition: 0.25s; pointer-events: none; }
+.toast.visivel { opacity: 1; transform: none; }
+
+/* -------------------------------------------------------------
+   8. ENTRADA DO PORTAL
+   ------------------------------------------------------------- */
+.entrada { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center; }
+.entrada-cartao { background: var(--card); border: 1px solid color-mix(in srgb, var(--terra) 40%, transparent); border-radius: 20px; padding: 30px; box-shadow: 0 0 40px rgba(111, 178, 255, 0.08); }
+.entrada-cartao h2 { font-size: 1.5rem; margin-bottom: 8px; }
+.entrada-cartao .ficha-aluno { display: flex; gap: 14px; align-items: center; background: var(--espaco); border: 1px solid var(--borda); border-radius: 14px; padding: 14px; margin: 18px 0; }
+
+/* -------------------------------------------------------------
+   9. CELULAR
+   ------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .portal-grade, .entrada { grid-template-columns: minmax(0, 1fr); }
+  .portal-lateral { position: static; }
+  .portal-nav-botao { display: block; }
+  .portal-lateral .portal-nav, .portal-lateral .portal-sair { display: none; }
+  .portal-lateral.aberto .portal-nav, .portal-lateral.aberto .portal-sair { display: flex; }
+  .portal-lateral.aberto .portal-nav { display: block; }
+}
+@media (max-width: 560px) {
+  .form-grade { grid-template-columns: 1fr; }
+  .doc-papel { padding: 28px 20px; }
+  .doc-papel::before { font-size: 1.4rem; }
+  .toast { left: 12px; right: 96px; }
+}
+
+/* -------------------------------------------------------------
+   10. IMPRESSÃO: só o documento aberto
+   ------------------------------------------------------------- */
+@media print {
+  body.imprimindo-doc > *:not(.doc-fundo) { display: none !important; }
+  body.imprimindo-doc .doc-fundo { position: static; background: none; padding: 0; backdrop-filter: none; }
+  body.imprimindo-doc .doc-acoes { display: none; }
+  body.imprimindo-doc .doc-papel { box-shadow: none; }
+}

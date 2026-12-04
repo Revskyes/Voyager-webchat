@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minhas Disciplinas · Portal do Aluno · Instituto Horizonte</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/portal.css">
+<link rel="stylesheet" href="../css/voyager.css">
+</head>
+<!-- =============================================================
+     PORTAL DO ALUNO · MINHAS DISCIPLINAS
+     O menu lateral é montado pelo js/portal.js dentro de
+     <aside id="portal-menu">. Os dados do aluno fictício e as
+     funções usadas no script do fim da página vêm de HZP.
+     ============================================================= -->
+<body data-pagina="portal" data-raiz="../" data-portal="disciplinas" data-voy-contexto="academico">
+
+<div id="hz-topo"></div>
+<script src="../js/layout.js"></script>
+<script src="../js/portal.js"></script>
+
+<main id="conteudo" class="portal">
+  <div class="container portal-grade">
+    <aside id="portal-menu"></aside>
+    <div class="portal-conteudo">
+      <ol class="migalhas">
+        <li><a href="painel.html">Portal do Aluno</a></li>
+        <li><span aria-current="page">Minhas Disciplinas</span></li>
+      </ol>
+      <h1>Minhas Disciplinas</h1>
+      <p class="lead">Disciplinas do semestre 2026.2, com horários, salas e as datas das avaliações. As datas de cada avaliação são divulgadas pelo professor da disciplina.</p>
+
+      <section class="secao">
+        <div class="cartoes" id="listaDisciplinas" style="grid-template-columns: minmax(0, 1fr)"></div>
+      </section>
+
+      <section class="secao">
+        <h2>Datas que valem para todas</h2>
+        <div class="cartoes">
+          <div class="cartao"><span class="rotulo">Segunda chamada</span><h3>07 a 09/12</h3><p>Peça em até 3 dias úteis após a prova, em <a href="requerimentos.html?tipo=segunda-chamada#novo">Requerimentos &gt; Segunda chamada</a>.</p></div>
+          <div class="cartao"><span class="rotulo">Provas finais</span><h3>14 a 18/12</h3><p>Para quem ficou com média entre 4,0 e 6,9.</p></div>
+          <div class="cartao"><span class="rotulo">Fim do semestre</span><h3>19/12</h3><p>Depois do período de provas finais.</p></div>
+        </div>
+        <a class="link-seta" href="boletim.html">Ver notas e faltas no Boletim</a>
+      </section>
+    </div>
+  </div>
+</main>
+
+<div id="hz-rodape"></div>
+
+<script src="../js/config.js"></script>
+<script src="../js/caminhos.js"></script>
+<script src="../js/voyager.js"></script>
+<script>
+/* -------------------------------------------------------------
+   MINHAS DISCIPLINAS: um cartão por disciplina, com o status de
+   cada avaliação calculado pela data de hoje
+   ------------------------------------------------------------- */
+(function () {
+  const esc = HZP.escapar;
+
+  function statusData(t) {
+    const n = HZP.diasEntre(HZP.HOJE, t);
+    if (n < 0) return `<span class="tag">Realizada</span>`;
+    if (n === 0) return `<span class="tag atencao">Hoje</span>`;
+    return `<span class="tag info">${n === 1 ? "Amanhã" : "Em " + n + " dias"}</span>`;
+  }
+
+  document.getElementById("listaDisciplinas").innerHTML = HZP.DISCIPLINAS.map(d => {
+    const r = HZP.resultado(d);
+    const final = r.situacao.texto === "Prova final"
+      ? `<tr><td><strong>Prova final</strong></td><td>14 a 18/12</td><td><span class="tag atencao">Você precisa fazer</span></td></tr>` : "";
+    return `
+      <article class="cartao">
+        <span class="rotulo">${esc(d.codigo)} · ${esc(d.professor)}</span>
+        <h3 style="font-size:1.15rem">${esc(d.nome)}</h3>
+        <p class="nota">${esc(d.horario)} · ${esc(d.sala)}</p>
+        <div class="tabela-caixa" style="margin-top:10px">
+          <table class="tabela" style="min-width:420px">
+            <thead><tr><th>Avaliação</th><th>Data</th><th>Situação</th></tr></thead>
+            <tbody>
+              <tr><td><strong>A1</strong></td><td>${HZP.br(d.a1.data)}</td><td>${statusData(d.a1.data)}</td></tr>
+              <tr><td><strong>A2</strong>${d.a2.descricao ? `<span class="menor">${esc(d.a2.descricao)}</span>` : ""}</td><td>${HZP.br(d.a2.data)}</td><td>${statusData(d.a2.data)}</td></tr>
+              ${final}
+            </tbody>
+          </table>
+        </div>
+      </article>`;
+  }).join("");
+})();
+</script>
+</body>
+</html>

@@ -68,7 +68,7 @@
       <a class="pular" href="#conteudo">Pular para o conteúdo</a>
       <div class="faixa">
         Rematrícula 2027.1 aberta até <strong>31 de janeiro</strong> ·
-        <a href="${url(PORTAL)}">faça pelo Portal do Aluno</a>
+        <a href="${url("portal/rematricula.html")}">faça pelo Portal do Aluno</a>
       </div>
       <header class="topo-site">
         <div class="container topo">

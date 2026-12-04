@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boletim · Portal do Aluno · Instituto Horizonte</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/portal.css">
+<link rel="stylesheet" href="../css/voyager.css">
+</head>
+<!-- =============================================================
+     PORTAL DO ALUNO · BOLETIM
+     O menu lateral é montado pelo js/portal.js dentro de
+     <aside id="portal-menu">. Os dados do aluno fictício e as
+     funções usadas no script do fim da página vêm de HZP.
+     ============================================================= -->
+<body data-pagina="portal" data-raiz="../" data-portal="boletim" data-voy-contexto="academico">
+
+<div id="hz-topo"></div>
+<script src="../js/layout.js"></script>
+<script src="../js/portal.js"></script>
+
+<main id="conteudo" class="portal">
+  <div class="container portal-grade">
+    <aside id="portal-menu"></aside>
+    <div class="portal-conteudo">
+      <ol class="migalhas">
+        <li><a href="painel.html">Portal do Aluno</a></li>
+        <li><span aria-current="page">Boletim</span></li>
+      </ol>
+      <h1>Boletim</h1>
+      <p class="lead">Notas e faltas do semestre 2026.2. As notas aparecem depois que o professor lança no sistema, normalmente até 7 dias após a avaliação.</p>
+
+      <section class="secao">
+        <div class="tabela-caixa">
+          <table class="tabela">
+            <thead>
+              <tr><th>Disciplina</th><th class="num">A1</th><th class="num">A2</th><th class="num">Média</th><th class="num">Faltas</th><th>Frequência</th><th>Situação</th></tr>
+            </thead>
+            <tbody id="linhasBoletim"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="secao">
+        <h2>Como a situação é calculada</h2>
+        <ul class="regras">
+          <li>A média do semestre é a média entre a A1 e a A2.</li>
+          <li>Com média igual ou maior que 7,0, você está aprovado.</li>
+          <li>Com média entre 4,0 e 6,9, você faz a prova final (14 a 18/12). Para passar, a média entre a média do semestre e a nota da final precisa ser 5,0 ou mais.</li>
+          <li>Abaixo de 4,0, a reprovação é direta.</li>
+          <li>A frequência mínima é de 75% das aulas. Abaixo disso, a reprovação é por falta, mesmo com nota suficiente.</li>
+        </ul>
+        <div class="cartao">
+          <h3>Sua nota está errada?</h3>
+          <p>Primeiro fale com o professor da disciplina. Se não resolver, peça a revisão em até 5 dias úteis após a divulgação da nota.</p>
+          <div class="acoes"><a class="btn btn-secundario btn-pequeno" href="requerimentos.html?tipo=revisao-nota#novo">Pedir revisão de nota</a></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<div id="hz-rodape"></div>
+
+<script src="../js/config.js"></script>
+<script src="../js/caminhos.js"></script>
+<script src="../js/voyager.js"></script>
+<script>
+/* -------------------------------------------------------------
+   BOLETIM: uma linha por disciplina, com média, frequência e
+   situação calculadas pelas regras da base (HZP.resultado)
+   ------------------------------------------------------------- */
+(function () {
+  const esc = HZP.escapar;
+
+  document.getElementById("linhasBoletim").innerHTML = HZP.DISCIPLINAS.map(d => {
+    const r = HZP.resultado(d);
+    const celula = (valor, av) => valor != null
+      ? `<strong>${HZP.nota(valor)}</strong>`
+      : `—<span class="menor">sai até ${HZP.br(av.liberada, true)}</span>`;
+
+    const pct = Math.round(r.frequencia * 100);
+    const perto = r.faltas >= r.limiteFaltas * 0.8;
+    const precisa = r.situacao.texto === "Prova final"
+      ? `<span class="menor">precisa de ${HZP.nota(Math.ceil((10 - r.media) * 10 - 1e-9) / 10)} na final</span>` : "";
+
+    return `<tr>
+      <td><strong>${esc(d.nome)}</strong><span class="menor">${esc(d.codigo)} · ${esc(d.professor)}</span></td>
+      <td class="num">${celula(r.a1, d.a1)}</td>
+      <td class="num">${celula(r.a2, d.a2)}</td>
+      <td class="num">${r.media != null ? `<strong>${HZP.nota(r.media)}</strong>` : "—"}</td>
+      <td class="num">${r.faltas} <span class="menor">de ${r.limiteFaltas} permitidas</span></td>
+      <td style="min-width:130px">${pct}%
+        <div class="progresso" aria-hidden="true"><span class="${perto ? "alerta" : ""}" style="width:${pct}%"></span></div>
+        ${perto ? `<span class="menor">perto do limite de faltas</span>` : ""}</td>
+      <td><span class="tag ${r.situacao.classe}">${r.situacao.texto}</span>${precisa}</td>
+    </tr>`;
+  }).join("");
+})();
+</script>
+</body>
+</html>

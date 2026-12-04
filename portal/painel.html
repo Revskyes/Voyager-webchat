@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Início · Portal do Aluno · Instituto Horizonte</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/portal.css">
+<link rel="stylesheet" href="../css/voyager.css">
+</head>
+<!-- =============================================================
+     PORTAL DO ALUNO · INÍCIO
+     O menu lateral é montado pelo js/portal.js dentro de
+     <aside id="portal-menu">. Os dados do aluno fictício e as
+     funções usadas no script do fim da página vêm de HZP.
+     ============================================================= -->
+<body data-pagina="portal" data-raiz="../" data-portal="painel" data-voy-contexto="portal">
+
+<div id="hz-topo"></div>
+<script src="../js/layout.js"></script>
+<script src="../js/portal.js"></script>
+
+<main id="conteudo" class="portal">
+  <div class="container portal-grade">
+    <aside id="portal-menu"></aside>
+    <div class="portal-conteudo">
+      <ol class="migalhas">
+        <li><a href="painel.html">Portal do Aluno</a></li>
+        <li><span aria-current="page">Início</span></li>
+      </ol>
+      <h1 id="ola">Olá!</h1>
+      <p class="lead" id="resumoAluno"></p>
+
+      <section class="secao">
+        <h2>Para ficar de olho</h2>
+        <div class="cartoes" id="cartoesPainel"></div>
+      </section>
+
+      <section class="secao">
+        <h2>Requerimentos recentes</h2>
+        <div id="recentes"></div>
+      </section>
+
+      <section class="secao">
+        <h2>Áreas do portal</h2>
+        <nav class="atalhos" aria-label="Áreas do portal">
+          <a href="disciplinas.html">Minhas Disciplinas<span>Horários e datas das provas</span></a>
+          <a href="boletim.html">Boletim<span>Notas e faltas</span></a>
+          <a href="matriz.html">Minha matriz<span>Semestres do curso</span></a>
+          <a href="financeiro.html">Financeiro<span>Boletos, bolsas e declarações</span></a>
+          <a href="requerimentos.html">Requerimentos<span>Pedidos formais com protocolo</span></a>
+          <a href="documentos.html">Documentos<span>Declarações e histórico</span></a>
+          <a href="estagios.html">Estágios<span>Envio do TCE</span></a>
+          <a href="atividades.html">Atividades Complementares<span>Certificados e horas</span></a>
+          <a href="tcc.html">TCC<span>Proposta e orientador</span></a>
+          <a href="rematricula.html">Rematrícula<span>Semestre 2027.1</span></a>
+          <a href="dados.html">Meus dados<span>Endereço, telefone e e-mail</span></a>
+        </nav>
+      </section>
+    </div>
+  </div>
+</main>
+
+<div id="hz-rodape"></div>
+
+<script src="../js/config.js"></script>
+<script src="../js/caminhos.js"></script>
+<script src="../js/voyager.js"></script>
+<script>
+/* -------------------------------------------------------------
+   PAINEL: resumo do aluno e cartões com o que pede atenção
+   ------------------------------------------------------------- */
+(function () {
+  const a = HZP.aluno();
+  const esc = HZP.escapar;
+
+  // 1. saudação
+  document.getElementById("ola").textContent = `Olá, ${a.nome.split(" ")[0]}!`;
+  document.getElementById("resumoAluno").textContent =
+    `${a.curso} · ${a.semestre}º semestre · ${a.turno} · Matrícula ${a.matricula} · Semestre ${a.periodo}`;
+
+  const cartoes = [];
+
+  // 2. rematrícula
+  const remat = HZP.ler("rematricula", {});
+  if (remat.pagamento) {
+    cartoes.push(`<a class="cartao" href="rematricula.html"><span class="rotulo">Rematrícula 2027.1</span>
+      <span class="grande">Confirmada</span><span class="tag ok">Tudo certo</span></a>`);
+  } else if (HZP.HOJE >= "2026-12-01" && HZP.HOJE <= "2027-01-31") {
+    cartoes.push(`<a class="cartao" href="rematricula.html"><span class="rotulo">Rematrícula 2027.1</span>
+      <span class="grande">Aberta</span><p>Até 31/01/2027, com as mensalidades em dia.</p><span class="tag atencao">Fazer rematrícula</span></a>`);
+  }
+
+  // 3. próxima mensalidade
+  const pendente = HZP.mensalidades().find(m => m.situacao.texto !== "Paga");
+  if (pendente) {
+    const venceu = pendente.situacao.texto === "Vencida";
+    cartoes.push(`<a class="cartao" href="financeiro.html#boletos"><span class="rotulo">Mensalidade de ${pendente.ref}</span>
+      <span class="grande">${HZP.dinheiro(pendente.valorHoje)}</span>
+      <p>${venceu ? "Venceu em " + HZP.br(pendente.venc) + ", com multa e juros." : "Vence em " + HZP.br(pendente.venc) + ", já com 5% de desconto."}</p>
+      <span class="tag ${pendente.situacao.classe}">${pendente.situacao.texto}</span></a>`);
+  } else {
+    cartoes.push(`<a class="cartao" href="financeiro.html"><span class="rotulo">Financeiro</span><span class="grande">Em dia</span><span class="tag ok">Nenhuma mensalidade em aberto</span></a>`);
+  }
+
+  // 4. avaliações dos próximos dias e provas finais
+  const proximas = HZP.DISCIPLINAS.filter(d => d.a2.data >= HZP.HOJE)
+    .map(d => `<li>${esc(d.nome)}: A2 em ${HZP.br(d.a2.data, true)}</li>`);
+  const finais = HZP.DISCIPLINAS.filter(d => HZP.resultado(d).situacao.texto === "Prova final")
+    .map(d => `<li>${esc(d.nome)}: prova final de 14 a 18/12</li>`);
+  const itens = proximas.concat(finais);
+  cartoes.push(`<a class="cartao" href="disciplinas.html"><span class="rotulo">Avaliações</span>
+    ${itens.length ? `<ul class="regras">${itens.join("")}</ul>` : "<p>Nenhuma avaliação nos próximos dias.</p>"}</a>`);
+
+  // 5. horas complementares
+  const h = HZP.horasComplementares();
+  const pct = Math.min(100, Math.round(h.aprovadas / h.exigidas * 100));
+  cartoes.push(`<a class="cartao" href="atividades.html"><span class="rotulo">Horas complementares</span>
+    <span class="grande">${h.aprovadas} de ${h.exigidas} h</span>
+    <div class="progresso" aria-hidden="true"><span style="width:${pct}%"></span></div>
+    <p class="nota">${h.emAnalise ? h.emAnalise + " h em análise" : "Faltam " + h.faltam + " h"}</p></a>`);
+
+  document.getElementById("cartoesPainel").innerHTML = cartoes.join("");
+
+  // 6. requerimentos recentes
+  const lista = HZP.requerimentos().slice(0, 3);
+  const alvo = document.getElementById("recentes");
+  if (!lista.length) {
+    alvo.innerHTML = `<div class="cartao"><p>Você ainda não abriu nenhum requerimento.</p>
+      <div class="acoes"><a class="btn btn-secundario btn-pequeno" href="requerimentos.html#novo">Novo requerimento</a></div></div>`;
+  } else {
+    alvo.innerHTML = `<div class="tabela-caixa"><table class="tabela">
+      <thead><tr><th>Protocolo</th><th>Pedido</th><th>Aberto em</th><th>Situação</th></tr></thead>
+      <tbody>${lista.map(r => `<tr><td><strong>${esc(r.protocolo)}</strong></td><td>${esc(r.titulo)}</td>
+        <td>${HZP.br(HZP.iso(new Date(r.criadoEm)))}</td><td><span class="tag info">${esc(r.status)}</span></td></tr>`).join("")}</tbody>
+      </table></div><a class="link-seta" href="requerimentos.html#meus">Ver todos os requerimentos</a>`;
+  }
+})();
+</script>
+</body>
+</html>

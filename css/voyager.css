@@ -85,3 +85,7 @@
   .voy-painel { right: 0; bottom: 0; width: 100%; height: 100%; max-height: none; border-radius: 0; }
   .voy-dica { right: 98px; max-width: calc(100vw - 120px); }
 }
+
+/* links dentro das respostas (caminhos do Portal do Aluno) */
+.voy-msg a { color: #3DFF8F; text-decoration: underline; text-underline-offset: 2px; }
+.voy-msg a:hover { color: #9CFFC4; }

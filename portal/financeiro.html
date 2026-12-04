@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Financeiro · Portal do Aluno · Instituto Horizonte</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/portal.css">
+<link rel="stylesheet" href="../css/voyager.css">
+</head>
+<!-- =============================================================
+     PORTAL DO ALUNO · FINANCEIRO
+     O menu lateral é montado pelo js/portal.js dentro de
+     <aside id="portal-menu">. Os dados do aluno fictício e as
+     funções usadas no script do fim da página vêm de HZP.
+     ============================================================= -->
+<body data-pagina="portal" data-raiz="../" data-portal="financeiro" data-voy-contexto="financeiro">
+
+<div id="hz-topo"></div>
+<script src="../js/layout.js"></script>
+<script src="../js/portal.js"></script>
+
+<main id="conteudo" class="portal">
+  <div class="container portal-grade">
+    <aside id="portal-menu"></aside>
+    <div class="portal-conteudo">
+      <ol class="migalhas">
+        <li><a href="painel.html">Portal do Aluno</a></li>
+        <li><span aria-current="page">Financeiro</span></li>
+      </ol>
+      <h1>Financeiro</h1>
+      <p class="lead">Mensalidades, pagamento com cartão, bolsas, negociação e declarações. A mensalidade vence todo dia 10. Pagando até o vencimento, você tem 5% de desconto de pontualidade.</p>
+
+      <!-- ============ BOLETOS ============ -->
+      <section class="secao" id="boletos">
+        <h2>Boletos</h2>
+        <p class="sub">Para pagar, clique em <strong>Gerar 2ª via</strong>: o boleto traz o código de barras e o QR Code Pix. O boleto leva até 3 dias úteis para ser reconhecido; o Pix é imediato.</p>
+        <div class="tabela-caixa">
+          <table class="tabela">
+            <thead><tr><th>Referência</th><th>Vencimento</th><th>Valor</th><th>Situação</th><th></th></tr></thead>
+            <tbody id="linhasBoletos"></tbody>
+          </table>
+        </div>
+        <p class="nota" style="margin-top:10px">Depois do vencimento são cobrados multa de 2% e juros de 1% ao mês, proporcionais aos dias de atraso, e o desconto de pontualidade é perdido. Pagou e continua em aberto depois de 3 dias úteis? Envie o comprovante em <a href="requerimentos.html?tipo=comprovante#novo">Requerimentos &gt; Financeiro &gt; Comprovante de pagamento</a>.</p>
+      </section>
+
+      <!-- ============ PAGAR COM CARTÃO ============ -->
+      <section class="secao" id="cartao">
+        <h2>Pagar com cartão</h2>
+        <p class="sub">Na demonstração o pagamento é simulado: não há campos de cartão e nenhum valor é cobrado.</p>
+        <form class="formulario" id="formCartao" novalidate>
+          <div class="form-grade">
+            <div class="campo">
+              <label for="mensalidadeCartao">Mensalidade</label>
+              <select class="campo-texto" id="mensalidadeCartao"></select>
+            </div>
+            <div class="campo">
+              <span class="rotulo-campo">Cartão</span>
+              <div class="campo-texto" style="display:flex;justify-content:space-between"><span>Cartão de demonstração</span><span>•••• 0000</span></div>
+            </div>
+          </div>
+          <p id="valorCartao" style="margin-top:14px"></p>
+          <div class="form-rodape"><button type="submit" class="btn btn-primario" id="botaoCartao">Confirmar pagamento simulado</button></div>
+          <div class="form-msg" id="msgCartao" hidden></div>
+        </form>
+      </section>
+
+      <!-- ============ BOLSAS E DESCONTOS ============ -->
+      <section class="secao" id="bolsas">
+        <h2>Bolsas e descontos</h2>
+        <p class="sub">O Instituto Horizonte participa do ProUni e do FIES, programas do governo federal com inscrição pelos sites oficiais do MEC. Também há descontos para convênios com empresas e para irmãos matriculados.</p>
+        <div class="cartoes">
+          <div class="cartao"><span class="rotulo">Ativo para você</span><h3>Desconto de pontualidade</h3><p>5% em toda mensalidade paga até o dia 10.</p><span class="tag ok" style="align-self:flex-start">Ativo</span></div>
+          <div class="cartao"><span class="rotulo">Governo federal</span><h3>ProUni</h3><p>Bolsas integrais ou parciais. A inscrição é feita pelo site oficial do MEC.</p></div>
+          <div class="cartao"><span class="rotulo">Governo federal</span><h3>FIES</h3><p>Financiamento com inscrição no site oficial do FIES, nas datas do MEC. Depois de aprovado, valide os documentos com a comissão do FIES na Central de Atendimento.</p></div>
+          <div class="cartao"><span class="rotulo">Instituto</span><h3>Convênios e irmãos</h3><p>Descontos para empresas conveniadas e para irmãos matriculados. Procure a Central de Atendimento para saber se você tem direito.</p></div>
+        </div>
+      </section>
+
+      <!-- ============ NEGOCIAÇÃO ============ -->
+      <section class="secao" id="negociacao">
+        <h2>Negociação</h2>
+        <p class="sub">A negociação de valores é feita somente com a equipe financeira. Abra a solicitação aqui e um atendente vai analisar o seu caso. Você também pode ir à Central de Atendimento presencial.</p>
+        <form class="formulario" id="formNegociacao" novalidate>
+          <div class="form-grade">
+            <div class="campo inteiro">
+              <span class="rotulo-campo">Mensalidades em aberto</span>
+              <div id="negMensalidades"></div>
+            </div>
+            <div class="campo">
+              <label for="negPedido">O que você precisa</label>
+              <select class="campo-texto" id="negPedido">
+                <option>Parcelar mensalidades atrasadas</option>
+                <option>Negociar uma dívida</option>
+                <option>Mudar a data de vencimento</option>
+                <option>Outro pedido</option>
+              </select>
+            </div>
+            <div class="campo inteiro">
+              <label for="negMensagem">Conte o seu caso</label>
+              <textarea class="campo-texto" id="negMensagem" maxlength="1000" placeholder="Ex.: perdi o emprego em outubro e gostaria de parcelar as mensalidades de novembro e dezembro."></textarea>
+            </div>
+          </div>
+          <div class="form-rodape"><button type="submit" class="btn btn-primario">Enviar para a equipe financeira</button></div>
+          <div class="form-msg" id="msgNegociacao" hidden></div>
+        </form>
+      </section>
+
+      <!-- ============ DECLARAÇÕES ============ -->
+      <section class="secao" id="declaracoes">
+        <h2>Declarações</h2>
+        <p class="sub">A Declaração para Imposto de Renda fica disponível a partir de fevereiro, com os valores pagos no ano anterior.</p>
+        <div class="cartoes" id="listaDeclaracoes"></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<div id="hz-rodape"></div>
+
+<script src="../js/config.js"></script>
+<script src="../js/caminhos.js"></script>
+<script src="../js/voyager.js"></script>
+<script>
+/* -------------------------------------------------------------
+   FINANCEIRO
+   1. tabela de boletos  2. pagamento simulado  3. negociação
+   4. declarações para o Imposto de Renda
+   ------------------------------------------------------------- */
+(function () {
+  const a = HZP.aluno();
+  const esc = HZP.escapar;
+
+  /* 1. BOLETOS -------------------------------------------------- */
+  function desenharBoletos() {
+    document.getElementById("linhasBoletos").innerHTML = HZP.mensalidades().slice().reverse().map(m => {
+      let valor, acao;
+      if (m.situacao.texto === "Paga") {
+        valor = `<strong>${HZP.dinheiro(m.valorPago)}</strong><span class="menor">pago em ${HZP.br(m.pagoEm)} · ${esc(m.forma)}</span>`;
+        acao = `<button type="button" class="btn btn-secundario btn-pequeno" data-recibo="${m.id}">Recibo</button>`;
+      } else if (m.situacao.texto === "Em aberto") {
+        valor = `<strong>${HZP.dinheiro(m.valorHoje)}</strong><span class="menor">até o vencimento, com 5% de desconto</span>`;
+        acao = `<button type="button" class="btn btn-primario btn-pequeno" data-boleto="${m.id}">Gerar 2ª via</button>`;
+      } else {
+        valor = `<strong>${HZP.dinheiro(m.valorHoje)}</strong><span class="menor">com multa de 2% e juros de ${HZP.diasEntre(m.venc, HZP.HOJE)} dias</span>`;
+        acao = `<button type="button" class="btn btn-primario btn-pequeno" data-boleto="${m.id}">Gerar 2ª via</button>`;
+      }
+      return `<tr><td><strong>${m.ref}</strong></td><td>${HZP.br(m.venc)}</td><td>${valor}</td>
+        <td><span class="tag ${m.situacao.classe}">${m.situacao.texto}</span></td><td>${acao}</td></tr>`;
+    }).join("");
+  }
+
+  function abrirBoleto(id) {
+    const m = HZP.mensalidades().find(x => x.id === id);
+    const vencida = m.situacao.texto === "Vencida";
+    HZP.abrirDocumento(`Boleto · Mensalidade ${m.ref}`, `
+      <table>
+        <tr><th>Beneficiário</th><td>Instituto Horizonte (instituição fictícia)</td></tr>
+        <tr><th>Aluno</th><td>${esc(a.nome)} · matrícula ${a.matricula}</td></tr>
+        <tr><th>Referência</th><td>Mensalidade de ${m.ref}</td></tr>
+        <tr><th>Vencimento</th><td>${HZP.br(m.venc)}</td></tr>
+        <tr><th>${vencida ? "Valor para pagar hoje" : "Valor até o vencimento"}</th><td><strong>${HZP.dinheiro(m.valorHoje)}</strong> ${vencida ? "(com multa e juros)" : "(com 5% de desconto de pontualidade)"}</td></tr>
+        <tr><th>Valor da mensalidade</th><td>${HZP.dinheiro(HZP.VALOR)}</td></tr>
+      </table>
+      <p>Depois do vencimento: multa de 2% e juros de 1% ao mês, proporcionais aos dias de atraso, sem o desconto de pontualidade.</p>
+      <p><strong>Linha digitável (fictícia)</strong></p>
+      <p class="doc-linha">00000.00000 00000.000000 00000.000000 0 00000000000000</p>
+      <p><strong>Pix copia e cola (fictício)</strong></p>
+      <p class="doc-linha">DEMONSTRACAO-INSTITUTO-HORIZONTE-SEM-VALOR</p>`);
+  }
+
+  function abrirRecibo(id) {
+    const m = HZP.mensalidades().find(x => x.id === id);
+    HZP.abrirDocumento("Recibo de pagamento", `
+      <p>Recebemos de <strong>${esc(a.nome)}</strong>, matrícula ${a.matricula}, o valor de <strong>${HZP.dinheiro(m.valorPago)}</strong>,
+      referente à mensalidade de ${m.ref} do curso de ${a.curso}, pago em ${HZP.br(m.pagoEm)} por ${esc(m.forma)}.</p>`);
+  }
+
+  document.getElementById("linhasBoletos").addEventListener("click", e => {
+    const b = e.target.closest("[data-boleto]");
+    const r = e.target.closest("[data-recibo]");
+    if (b) abrirBoleto(b.dataset.boleto);
+    if (r) abrirRecibo(r.dataset.recibo);
+  });
+
+  /* 2. PAGAR COM CARTÃO (simulado) ----------------------------- */
+  const sel = document.getElementById("mensalidadeCartao");
+  const valorCartao = document.getElementById("valorCartao");
+  const botaoCartao = document.getElementById("botaoCartao");
+
+  function preencherCartao() {
+    const abertas = HZP.mensalidades().filter(m => m.situacao.texto !== "Paga");
+    sel.innerHTML = abertas.length
+      ? abertas.map(m => `<option value="${m.id}">${m.ref} · vence ${HZP.br(m.venc)}</option>`).join("")
+      : `<option value="">Nenhuma mensalidade em aberto</option>`;
+    sel.disabled = botaoCartao.disabled = !abertas.length;
+    mostrarValor();
+  }
+  function mostrarValor() {
+    const m = HZP.mensalidades().find(x => x.id === sel.value);
+    valorCartao.innerHTML = m ? `Valor hoje: <strong style="color:var(--titulo)">${HZP.dinheiro(m.valorHoje)}</strong>` : "Tudo pago por enquanto.";
+  }
+  sel.addEventListener("change", mostrarValor);
+
+  document.getElementById("formCartao").addEventListener("submit", e => {
+    e.preventDefault();
+    const m = HZP.mensalidades().find(x => x.id === sel.value);
+    if (!m) return;
+    HZP.pagar(m.id, "Cartão");
+    HZP.mensagem(document.getElementById("msgCartao"), "ok",
+      `<strong>Pagamento simulado confirmado.</strong> Mensalidade de ${m.ref}: ${HZP.dinheiro(m.valorHoje)}. O cartão é reconhecido na hora.`);
+    desenharBoletos();
+    preencherCartao();
+    desenharNegociacao();
+  });
+
+  /* 3. NEGOCIAÇÃO ----------------------------------------------- */
+  function desenharNegociacao() {
+    const abertas = HZP.mensalidades().filter(m => m.situacao.texto !== "Paga");
+    document.getElementById("negMensalidades").innerHTML = abertas.length
+      ? abertas.map(m => `<label class="marcar"><input type="checkbox" value="${m.ref}"> ${m.ref} · ${HZP.dinheiro(m.valorHoje)} (${m.situacao.texto.toLowerCase()})</label>`).join("")
+      : `<p class="nota">Você não tem mensalidades em aberto agora. Ainda assim, pode descrever o seu caso abaixo.</p>`;
+  }
+
+  document.getElementById("formNegociacao").addEventListener("submit", e => {
+    e.preventDefault();
+    const msg = document.getElementById("msgNegociacao");
+    const texto = document.getElementById("negMensagem").value.trim();
+    if (texto.length < 10) return HZP.mensagem(msg, "erro", "Conte o seu caso em pelo menos uma frase.");
+    const marcadas = [...document.querySelectorAll("#negMensalidades input:checked")].map(i => i.value);
+    const pedido = document.getElementById("negPedido").value;
+    const r = HZP.criarRequerimento({
+      tipo: "negociacao", titulo: "Negociação · " + pedido,
+      resumo: (marcadas.length ? "Mensalidades: " + marcadas.join(", ") + ". " : "") + texto,
+      prazo: "Um atendente da equipe financeira vai analisar"
+    });
+    e.target.reset();
+    HZP.mensagem(msg, "ok", `<strong>Solicitação enviada.</strong> Protocolo ${r.protocolo}. Um atendente da equipe financeira vai analisar o seu caso. Acompanhe em <a href="requerimentos.html#meus">Meus requerimentos</a>.`);
+  });
+
+  /* 4. DECLARAÇÕES PARA O IMPOSTO DE RENDA --------------------- */
+  document.getElementById("listaDeclaracoes").innerHTML = [2026, 2025, 2024].map(ano => {
+    const liberaEm = `${ano + 1}-02-01`;
+    const pronta = HZP.HOJE >= liberaEm;
+    return `<div class="cartao"><span class="rotulo">Ano-base ${ano}</span><h3>Declaração para Imposto de Renda</h3>
+      ${pronta
+        ? `<p>Valores pagos em ${ano}.</p><div class="acoes"><button type="button" class="btn btn-secundario btn-pequeno" data-ir="${ano}">Gerar declaração</button></div>`
+        : `<p>Disponível a partir de ${HZP.br(liberaEm)}.</p><span class="tag" style="align-self:flex-start">Ainda não disponível</span>`}
+    </div>`;
+  }).join("");
+
+  document.getElementById("listaDeclaracoes").addEventListener("click", e => {
+    const b = e.target.closest("[data-ir]");
+    if (!b) return;
+    const ano = Number(b.dataset.ir);
+    HZP.abrirDocumento(`Declaração para Imposto de Renda · ano-base ${ano}`, `
+      <p>Declaramos, para fins de Imposto de Renda, que <strong>${esc(a.nome)}</strong>, matrícula ${a.matricula},
+      aluno(a) do curso de graduação em ${a.curso}, pagou ao Instituto Horizonte, no ano de ${ano},
+      o total de <strong>${HZP.dinheiro(HZP.totalPagoNoAno(ano))}</strong> referente a mensalidades.</p>`);
+  });
+
+  desenharBoletos();
+  preencherCartao();
+  desenharNegociacao();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estágios · Portal do Aluno · Instituto Horizonte</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/portal.css">
+<link rel="stylesheet" href="../css/voyager.css">
+</head>
+<!-- =============================================================
+     PORTAL DO ALUNO · ESTÁGIOS
+     O menu lateral é montado pelo js/portal.js dentro de
+     <aside id="portal-menu">. Os dados do aluno fictício e as
+     funções usadas no script do fim da página vêm de HZP.
+     ============================================================= -->
+<body data-pagina="portal" data-raiz="../" data-portal="estagios" data-voy-contexto="estagio">
+
+<div id="hz-topo"></div>
+<script src="../js/layout.js"></script>
+<script src="../js/portal.js"></script>
+
+<main id="conteudo" class="portal">
+  <div class="container portal-grade">
+    <aside id="portal-menu"></aside>
+    <div class="portal-conteudo">
+      <ol class="migalhas">
+        <li><a href="painel.html">Portal do Aluno</a></li>
+        <li><span aria-current="page">Estágios</span></li>
+      </ol>
+      <h1>Estágios</h1>
+      <p class="lead">Todo estágio, obrigatório ou não, precisa de um Termo de Compromisso de Estágio (TCE) assinado por você, pela empresa e pelo Instituto.</p>
+
+      <section class="secao">
+        <div class="cartoes">
+          <div class="cartao"><span class="rotulo">Estágio obrigatório</span><h3 id="situacaoEstagio"></h3><p>Liberado a partir do semestre indicado na <a href="matriz.html">sua matriz</a>.</p></div>
+          <div class="cartao"><span class="rotulo">Carga horária máxima</span><h3>6 h por dia · 30 h por semana</h3><p>Conforme a Lei do Estágio.</p></div>
+          <div class="cartao"><span class="rotulo">Remuneração</span><h3>Depende do tipo</h3><p>No não obrigatório, bolsa e auxílio-transporte são obrigatórios. No obrigatório, a remuneração é opcional.</p></div>
+        </div>
+      </section>
+
+      <!-- ============ ENVIAR TCE ============ -->
+      <section class="secao" id="enviar-tce">
+        <h2>Enviar o TCE</h2>
+        <p class="sub">Envie pelo menos 10 dias antes de começar o estágio.</p>
+        <form class="formulario" id="formTce" novalidate>
+          <div class="form-grade">
+            <div class="campo"><label for="tTipo">Tipo de estágio</label>
+              <select class="campo-texto" id="tTipo"><option value="obrigatorio">Obrigatório</option><option value="nao-obrigatorio">Não obrigatório</option></select></div>
+            <div class="campo"><label for="tEmpresa">Empresa</label><input class="campo-texto" id="tEmpresa" maxlength="120" placeholder="Ex.: Órbita Telemetria Ltda."></div>
+            <div class="campo"><label for="tInicio">Data de início</label><input class="campo-texto" type="date" id="tInicio"><span class="ajuda" id="ajudaInicio"></span></div>
+            <div class="campo"><label for="tDia">Horas por dia</label><input class="campo-texto" type="number" id="tDia" min="1" max="12" value="6"></div>
+            <div class="campo"><label for="tSemana">Horas por semana</label><input class="campo-texto" type="number" id="tSemana" min="1" max="60" value="30"></div>
+            <div class="campo"><label for="tBolsa">Bolsa mensal (R$)</label><input class="campo-texto" type="number" id="tBolsa" min="0" step="0.01" placeholder="0,00"></div>
+            <label class="marcar campo inteiro"><input type="checkbox" id="tTransporte"> A empresa paga auxílio-transporte.</label>
+            <div class="campo"><label for="tArquivo">TCE assinado (PDF)</label><input class="campo-texto" type="file" id="tArquivo" accept=".pdf"></div>
+            <label class="marcar campo inteiro"><input type="checkbox" id="tAssinado"> O TCE está assinado por mim e pela empresa. O Instituto assina na análise.</label>
+          </div>
+          <div class="form-rodape"><button type="submit" class="btn btn-primario">Enviar TCE</button></div>
+          <div class="form-msg" id="msgTce" hidden></div>
+        </form>
+      </section>
+
+      <section class="secao">
+        <h2>Meus estágios</h2>
+        <div id="listaTce"></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<div id="hz-rodape"></div>
+
+<script src="../js/config.js"></script>
+<script src="../js/caminhos.js"></script>
+<script src="../js/voyager.js"></script>
+<script>
+/* -------------------------------------------------------------
+   ESTÁGIOS: envio do TCE com as regras da base
+   (10 dias de antecedência, 6 h/dia, 30 h/semana e, no não
+   obrigatório, bolsa e auxílio-transporte)
+   ------------------------------------------------------------- */
+(function () {
+  const a = HZP.aluno();
+  const esc = HZP.escapar;
+  const $ = id => document.getElementById(id);
+
+  $("situacaoEstagio").textContent = a.semestre >= HZP.ESTAGIO_A_PARTIR
+    ? `Liberado (você está no ${a.semestre}º semestre)` : `Libera no ${HZP.ESTAGIO_A_PARTIR}º semestre`;
+
+  // data mínima de início: hoje + 10 dias
+  const minimo = HZP.iso(new Date(HZP.data(HZP.HOJE).getTime() + 10 * 86400000));
+  $("tInicio").min = minimo;
+  $("ajudaInicio").textContent = `Enviando hoje, o estágio pode começar a partir de ${HZP.br(minimo)}.`;
+
+  $("formTce").addEventListener("submit", e => {
+    e.preventDefault();
+    const msg = $("msgTce");
+    const falha = t => HZP.mensagem(msg, "erro", t);
+    const tipo = $("tTipo").value, empresa = $("tEmpresa").value.trim(), inicio = $("tInicio").value;
+    const dia = Number($("tDia").value), semana = Number($("tSemana").value), bolsa = Number($("tBolsa").value || 0);
+
+    if (tipo === "obrigatorio" && a.semestre < HZP.ESTAGIO_A_PARTIR) return falha("O estágio obrigatório ainda não está liberado na sua matriz.");
+    if (!empresa) return falha("Informe a empresa.");
+    if (!inicio) return falha("Informe a data de início.");
+    if (inicio < minimo) return falha(`O TCE precisa chegar pelo menos 10 dias antes do início. Para enviar hoje, escolha uma data a partir de ${HZP.br(minimo)}.`);
+    if (!(dia > 0) || dia > 6) return falha("A carga horária máxima é de 6 horas por dia.");
+    if (!(semana > 0) || semana > 30) return falha("A carga horária máxima é de 30 horas por semana.");
+    if (tipo === "nao-obrigatorio" && !(bolsa > 0)) return falha("No estágio não obrigatório, a bolsa é obrigatória.");
+    if (tipo === "nao-obrigatorio" && !$("tTransporte").checked) return falha("No estágio não obrigatório, o auxílio-transporte é obrigatório.");
+    if (!HZP.nomeArquivo($("tArquivo"))) return falha("Anexe o TCE em PDF.");
+    if (!$("tAssinado").checked) return falha("Confirme que o TCE está assinado por você e pela empresa.");
+
+    const nomeTipo = tipo === "obrigatorio" ? "obrigatório" : "não obrigatório";
+    const r = HZP.criarRequerimento({
+      tipo: "tce", titulo: "Envio de TCE · estágio " + nomeTipo,
+      resumo: `${empresa} · início em ${HZP.br(inicio)} · ${dia} h/dia, ${semana} h/semana${bolsa ? " · bolsa de " + HZP.dinheiro(bolsa) : ""}`,
+      prazo: "Análise da coordenação de estágios"
+    });
+    e.target.reset();
+    HZP.mensagem(msg, "ok", `<strong>TCE enviado.</strong> Protocolo ${r.protocolo}. Depois da análise, o Instituto assina e o estágio pode começar.`);
+    desenharLista();
+  });
+
+  function desenharLista() {
+    const lista = HZP.requerimentos().filter(r => r.tipo === "tce");
+    $("listaTce").innerHTML = !lista.length
+      ? `<div class="cartao"><p>Nenhum TCE enviado.</p></div>`
+      : `<div class="tabela-caixa"><table class="tabela"><thead><tr><th>Protocolo</th><th>Estágio</th><th>Enviado em</th><th>Situação</th></tr></thead>
+         <tbody>${lista.map(r => `<tr><td><strong>${esc(r.protocolo)}</strong></td><td><strong>${esc(r.titulo)}</strong><span class="menor">${esc(r.resumo)}</span></td>
+         <td>${HZP.br(HZP.iso(new Date(r.criadoEm)))}</td><td><span class="tag info">${esc(r.status)}</span></td></tr>`).join("")}</tbody></table></div>`;
+  }
+  desenharLista();
+})();
+</script>
+</body>
+</html>
